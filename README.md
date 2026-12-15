@@ -17,8 +17,9 @@ It goes with an article on [kerim-kilic.com](https://kerim-kilic.com/articles/) 
 > never touches an account you don't own.
 
 > **This costs money while it runs.** In `us-east-1`, a Network Firewall endpoint is about $0.40 an hour, and the NAT
-> gateway, its public IPv4 address and a `t3.micro` add about $0.06: about **$0.46 an hour**, or $11 a day if you forget
-> it. Check current prices, set a budget alert first, and destroy everything in the same sitting.
+> gateway's public IPv4 address and a `t3.micro` add about $0.02: about **$0.41 an hour**, or $10 a day if you forget
+> it. The NAT gateway's own hourly charge is waived while it sits in the path of a firewall endpoint. Check current
+> prices, set a budget alert first, and destroy everything in the same sitting.
 
 ## What it builds
 
@@ -150,8 +151,9 @@ repository bucket by its exact name. A wildcard such as `al2023-repos-*` would a
 }
 ```
 
-The repository bucket's name was checked in `us-east-1` only. In another Region, look up the name `dnf` uses before you
-rely on it. An endpoint policy never grants anything: it limits what any principal, with any credentials or none, can
+Tested in `us-east-1`. AWS's [data perimeter policy examples](https://github.com/aws-samples/data-perimeter-policy-examples)
+list the same bucket as `al2023-repos-<region>-de612dc2` for every Region, among other AWS-owned buckets an S3 endpoint
+policy may need (Systems Manager's, for example). An endpoint policy never grants anything: it limits what any principal, with any credentials or none, can
 reach through the endpoint. Check what else in your VPC reads from buckets you don't own before you apply it.
 
 ## Requirements
