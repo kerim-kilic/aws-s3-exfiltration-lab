@@ -1,0 +1,2 @@
+us-east-1 s3exfil-lab-their-same-EXAMPLE5
+us-west-2 s3exfil-lab-their-other-EXAMPLE6

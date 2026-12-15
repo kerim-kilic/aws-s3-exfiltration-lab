@@ -1,0 +1,169 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket.other_region will be created
+  + resource "aws_s3_bucket" "other_region" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = "s3exfil-lab-their-other-"
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-west-2"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "s3exfil-lab-their"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket.same_region will be created
+  + resource "aws_s3_bucket" "same_region" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = "s3exfil-lab-their-same-"
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "s3exfil-lab-their"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.other_region will be created
+  + resource "aws_s3_bucket_public_access_block" "other_region" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-west-2"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_public_access_block.same_region will be created
+  + resource "aws_s3_bucket_public_access_block" "same_region" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_versioning.other_region will be created
+  + resource "aws_s3_bucket_versioning" "other_region" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-west-2"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_s3_bucket_versioning.same_region will be created
+  + resource "aws_s3_bucket_versioning" "same_region" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+Plan: 6 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + other_region        = "us-west-2"
+  + other_region_bucket = (known after apply)
+  + same_region         = "us-east-1"
+  + same_region_bucket  = (known after apply)
+aws_s3_bucket.same_region: Creating...
+aws_s3_bucket.other_region: Creating...
+aws_s3_bucket.same_region: Creation complete after 4s [id=s3exfil-lab-their-same-EXAMPLE5]
+aws_s3_bucket_public_access_block.same_region: Creating...
+aws_s3_bucket_versioning.same_region: Creating...
+aws_s3_bucket_public_access_block.same_region: Creation complete after 0s [id=s3exfil-lab-their-same-EXAMPLE5]
+aws_s3_bucket_versioning.same_region: Creation complete after 2s [id=s3exfil-lab-their-same-EXAMPLE5]
+aws_s3_bucket.other_region: Creation complete after 6s [id=s3exfil-lab-their-other-EXAMPLE6]
+aws_s3_bucket_public_access_block.other_region: Creating...
+aws_s3_bucket_versioning.other_region: Creating...
+aws_s3_bucket_public_access_block.other_region: Creation complete after 1s [id=s3exfil-lab-their-other-EXAMPLE6]
+aws_s3_bucket_versioning.other_region: Creation complete after 3s [id=s3exfil-lab-their-other-EXAMPLE6]
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+other_region = "us-west-2"
+other_region_bucket = "s3exfil-lab-their-other-EXAMPLE6"
+same_region = "us-east-1"
+same_region_bucket = "s3exfil-lab-their-same-EXAMPLE5"

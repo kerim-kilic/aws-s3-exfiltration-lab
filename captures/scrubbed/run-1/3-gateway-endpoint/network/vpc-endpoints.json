@@ -1,0 +1,14 @@
+[
+    {
+        "Service": "com.amazonaws.vpce.us-east-1.vpce-svc-0103fe9e3d225c97b",
+        "Type": "GatewayLoadBalancer",
+        "State": "available",
+        "Policy": null
+    },
+    {
+        "Service": "com.amazonaws.us-east-1.s3",
+        "Type": "Gateway",
+        "State": "available",
+        "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"Default\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"*\",\"Resource\":\"*\"}]}"
+    }
+]

@@ -1,0 +1,178 @@
+aws_s3_bucket.same_region: Refreshing state... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket.other_region: Refreshing state... [id=s3exfil-lab-their-other-EXAMPLE3]
+aws_s3_bucket_public_access_block.same_region: Refreshing state... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket_versioning.same_region: Refreshing state... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket_versioning.other_region: Refreshing state... [id=s3exfil-lab-their-other-EXAMPLE3]
+aws_s3_bucket_public_access_block.other_region: Refreshing state... [id=s3exfil-lab-their-other-EXAMPLE3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket.other_region will be destroyed
+  - resource "aws_s3_bucket" "other_region" {
+      - arn                         = "arn:aws:s3:::s3exfil-lab-their-other-EXAMPLE3" -> null
+      - bucket                      = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - bucket_domain_name          = "s3exfil-lab-their-other-EXAMPLE3.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_prefix               = "s3exfil-lab-their-other-" -> null
+      - bucket_region               = "us-west-2" -> null
+      - bucket_regional_domain_name = "s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3BJ6K6RIION7M" -> null
+      - id                          = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-west-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab-their"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "d0224452894e203d49df847f2cdc80f804b59f859d7ce7dd5ecb5446a404abfc" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket.same_region will be destroyed
+  - resource "aws_s3_bucket" "same_region" {
+      - arn                         = "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE2" -> null
+      - bucket                      = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - bucket_domain_name          = "s3exfil-lab-their-same-EXAMPLE2.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_prefix               = "s3exfil-lab-their-same-" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab-their"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "d0224452894e203d49df847f2cdc80f804b59f859d7ce7dd5ecb5446a404abfc" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.other_region will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "other_region" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - id                      = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-west-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_public_access_block.same_region will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "same_region" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - id                      = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_versioning.other_region will be destroyed
+  - resource "aws_s3_bucket_versioning" "other_region" {
+      - bucket                = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - id                    = "s3exfil-lab-their-other-EXAMPLE3" -> null
+      - region                = "us-west-2" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+  # aws_s3_bucket_versioning.same_region will be destroyed
+  - resource "aws_s3_bucket_versioning" "same_region" {
+      - bucket                = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - id                    = "s3exfil-lab-their-same-EXAMPLE2" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 6 to destroy.
+
+Changes to Outputs:
+  - other_region        = "us-west-2" -> null
+  - other_region_bucket = "s3exfil-lab-their-other-EXAMPLE3" -> null
+  - same_region         = "us-east-1" -> null
+  - same_region_bucket  = "s3exfil-lab-their-same-EXAMPLE2" -> null
+aws_s3_bucket_public_access_block.same_region: Destroying... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket_versioning.same_region: Destroying... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket_public_access_block.other_region: Destroying... [id=s3exfil-lab-their-other-EXAMPLE3]
+aws_s3_bucket_versioning.other_region: Destroying... [id=s3exfil-lab-their-other-EXAMPLE3]
+aws_s3_bucket_public_access_block.same_region: Destruction complete after 0s
+aws_s3_bucket_versioning.same_region: Destruction complete after 0s
+aws_s3_bucket.same_region: Destroying... [id=s3exfil-lab-their-same-EXAMPLE2]
+aws_s3_bucket_public_access_block.other_region: Destruction complete after 1s
+aws_s3_bucket_versioning.other_region: Destruction complete after 1s
+aws_s3_bucket.other_region: Destroying... [id=s3exfil-lab-their-other-EXAMPLE3]
+aws_s3_bucket.same_region: Destruction complete after 2s
+aws_s3_bucket.other_region: Destruction complete after 2s
+
+Destroy complete! Resources: 6 destroyed.

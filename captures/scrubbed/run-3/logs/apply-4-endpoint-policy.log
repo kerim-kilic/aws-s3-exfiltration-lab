@@ -1,0 +1,248 @@
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_iam_policy_document.full_access: Reading...
+data.aws_caller_identity.current: Reading...
+aws_route53_resolver_firewall_rule_group.lab[0]: Refreshing state... [id=rslvr-frg-b1ea3c7effc944d9]
+aws_cloudwatch_log_group.firewall_flow: Refreshing state... [id=/s3exfil-lab/firewall/flow]
+aws_cloudwatch_log_group.firewall_alert: Refreshing state... [id=/s3exfil-lab/firewall/alert]
+aws_vpc.lab: Refreshing state... [id=vpc-EXAMPLE2]
+aws_eip.nat: Refreshing state... [id=eipalloc-EXAMPLE2]
+aws_networkfirewall_rule_group.observe: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe]
+aws_s3_bucket.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+data.aws_iam_policy_document.full_access: Read complete after 0s [id=613867658]
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=111122223333]
+aws_iam_role.instance: Refreshing state... [id=s3exfil-lab-instance]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_iam_policy_document.own_buckets_only: Reading...
+data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_iam_policy_document.own_buckets_only: Read complete after 0s [id=2083910579]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.instance: Refreshing state... [id=s3exfil-lab-instance]
+aws_internet_gateway.lab: Refreshing state... [id=igw-EXAMPLE2]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Refreshing state... [id=rslvr-frgassoc-8de23f13126144c5]
+aws_security_group.instance: Refreshing state... [id=sg-EXAMPLE3]
+aws_subnet.public: Refreshing state... [id=subnet-EXAMPLE6]
+aws_route_table.workload: Refreshing state... [id=rtb-EXAMPLE6]
+aws_route_table.firewall: Refreshing state... [id=rtb-EXAMPLE7]
+aws_subnet.workload: Refreshing state... [id=subnet-EXAMPLE5]
+aws_route_table.public: Refreshing state... [id=rtb-EXAMPLE5]
+aws_subnet.firewall: Refreshing state... [id=subnet-EXAMPLE4]
+aws_nat_gateway.lab: Refreshing state... [id=nat-EXAMPLE2]
+aws_vpc_security_group_egress_rule.all: Refreshing state... [id=sgr-EXAMPLE2]
+aws_route_table_association.firewall: Refreshing state... [id=rtbassoc-EXAMPLE4]
+aws_route.firewall_default: Refreshing state... [id=r-rtb-0fa3fcc79b352f8ef1080289494]
+aws_route_table_association.workload: Refreshing state... [id=rtbassoc-EXAMPLE5]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-EXAMPLE6]
+aws_route.public_default: Refreshing state... [id=r-rtb-0686c0593f4541c541080289494]
+aws_s3_bucket_ownership_controls.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+aws_s3_bucket_public_access_block.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=1261787920]
+aws_networkfirewall_rule_group.allowlist: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_iam_role_policy.instance: Refreshing state... [id=s3exfil-lab-instance:lab]
+aws_networkfirewall_firewall_policy.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_networkfirewall_logging_configuration.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_route.workload_default: Refreshing state... [id=r-rtb-0dad229f0c9c224251080289494]
+aws_route.public_to_workload[0]: Refreshing state... [id=r-rtb-0686c0593f4541c542135878213]
+aws_instance.workload: Refreshing state... [id=i-EXAMPLE3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_instance.workload will be updated in-place
+  ~ resource "aws_instance" "workload" {
+        id                                   = "i-EXAMPLE3"
+      ~ tags                                 = {
+          ~ "LabStep" = "2b-resolved-ip" -> "4-endpoint-policy"
+            "Name"    = "s3exfil-lab-workload"
+        }
+      ~ tags_all                             = {
+          ~ "LabStep"   = "2b-resolved-ip" -> "4-endpoint-policy"
+            # (3 unchanged elements hidden)
+        }
+        # (40 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # aws_networkfirewall_firewall_policy.lab will be updated in-place
+  ~ resource "aws_networkfirewall_firewall_policy" "lab" {
+        id           = "arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab"
+        name         = "s3exfil-lab"
+        tags         = {}
+        # (5 unchanged attributes hidden)
+
+      ~ firewall_policy {
+            # (5 unchanged attributes hidden)
+
+          - route53_resolved_ip_validation {
+              - action                                  = "DROP" -> null
+              - bypass_destination_validation_ip_ranges = [] -> null
+              - dns_expiry_exception_policy             = "CONTINUE" -> null
+              - dns_firewall_rule_group_id              = "rslvr-frg-b1ea3c7effc944d9" -> null
+              - source_ip_ranges                        = [] -> null
+            }
+
+            # (3 unchanged blocks hidden)
+        }
+    }
+
+  # aws_networkfirewall_rule_group.allowlist will be updated in-place
+  ~ resource "aws_networkfirewall_rule_group" "allowlist" {
+        id           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist"
+        name         = "s3exfil-lab-allowlist"
+        tags         = {}
+        # (7 unchanged attributes hidden)
+
+      ~ rule_group {
+          ~ rules_source {
+                # (1 unchanged attribute hidden)
+
+              ~ rules_source_list {
+                  ~ target_types         = [
+                      - "AWS_ROUTE_53_RESOLVED_DOMAIN",
+                        # (2 unchanged elements hidden)
+                    ]
+                    # (2 unchanged attributes hidden)
+                }
+            }
+
+            # (1 unchanged block hidden)
+        }
+    }
+
+  # aws_route53_resolver_firewall_rule_group.lab[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_route53_resolver_firewall_rule_group" "lab" {
+      - arn          = "arn:aws:route53resolver:us-east-1:111122223333:firewall-rule-group/rslvr-frg-b1ea3c7effc944d9" -> null
+      - id           = "rslvr-frg-b1ea3c7effc944d9" -> null
+      - name         = "s3exfil-lab" -> null
+      - owner_id     = "111122223333" -> null
+      - region       = "us-east-1" -> null
+      - share_status = "NOT_SHARED" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+    }
+
+  # aws_route53_resolver_firewall_rule_group_association.lab[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_route53_resolver_firewall_rule_group_association" "lab" {
+      - arn                    = "arn:aws:route53resolver:us-east-1:111122223333:firewall-rule-group-association/rslvr-frgassoc-8de23f13126144c5" -> null
+      - firewall_rule_group_id = "rslvr-frg-b1ea3c7effc944d9" -> null
+      - id                     = "rslvr-frgassoc-8de23f13126144c5" -> null
+      - mutation_protection    = "DISABLED" -> null
+      - name                   = "s3exfil-lab" -> null
+      - priority               = 101 -> null
+      - region                 = "us-east-1" -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                 = "vpc-EXAMPLE2" -> null
+    }
+
+  # aws_vpc_endpoint.s3[0] will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "s3:*"
+                      + Condition = {
+                          + StringEquals = {
+                              + "s3:ResourceAccount" = "111122223333"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = "*"
+                      + Resource  = "*"
+                      + Sid       = "OwnAccountBucketsOnly"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = [
+          + "rtb-EXAMPLE6",
+        ]
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "s3exfil-lab-s3"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "s3exfil-lab-s3"
+          + "Project"   = "s3exfil-lab"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = "vpc-EXAMPLE2"
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+Plan: 1 to add, 3 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ step                 = "2b-resolved-ip" -> "4-endpoint-policy"
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Destroying... [id=rslvr-frgassoc-8de23f13126144c5]
+aws_vpc_endpoint.s3[0]: Creating...
+aws_networkfirewall_rule_group.allowlist: Modifying... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_networkfirewall_rule_group.allowlist: Modifications complete after 1s [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_vpc_endpoint.s3[0]: Creation complete after 8s [id=vpce-EXAMPLE5]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still destroying... [id=rslvr-frgassoc-8de23f13126144c5, 00m10s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still destroying... [id=rslvr-frgassoc-8de23f13126144c5, 00m20s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still destroying... [id=rslvr-frgassoc-8de23f13126144c5, 00m30s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still destroying... [id=rslvr-frgassoc-8de23f13126144c5, 00m40s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still destroying... [id=rslvr-frgassoc-8de23f13126144c5, 00m50s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Destruction complete after 55s
+aws_route53_resolver_firewall_rule_group.lab[0]: Destroying... [id=rslvr-frg-b1ea3c7effc944d9]
+aws_route53_resolver_firewall_rule_group.lab[0]: Destruction complete after 0s
+aws_networkfirewall_firewall_policy.lab: Modifying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall_policy.lab: Modifications complete after 2s [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_instance.workload: Modifying... [id=i-EXAMPLE3]
+aws_instance.workload: Modifications complete after 3s [id=i-EXAMPLE3]
+
+Apply complete! Resources: 1 added, 3 changed, 2 destroyed.
+
+Outputs:
+
+alert_log_group = "/s3exfil-lab/firewall/alert"
+allowed_names = "s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com s3exfil-lab-yours-EXAMPLE4.s3.amazonaws.com ssm.us-east-1.amazonaws.com ssmmessages.us-east-1.amazonaws.com ec2messages.us-east-1.amazonaws.com"
+aws_region = "us-east-1"
+firewall_name = "s3exfil-lab"
+flow_log_group = "/s3exfil-lab/firewall/flow"
+instance_id = "i-EXAMPLE3"
+instance_name = "s3exfil-lab-workload"
+step = "4-endpoint-policy"
+their_urls_parameter = "/s3exfil-lab/their-urls"
+vpc_id = "vpc-EXAMPLE2"
+your_bucket = "s3exfil-lab-yours-EXAMPLE4"

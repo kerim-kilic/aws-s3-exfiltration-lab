@@ -1,0 +1,15 @@
+2026-12-13T19:36:33+00:00	lab/same-region-forged-sni.txt	90
+2026-12-13T19:32:33+00:00	lab/same-region-forged-sni.txt	90
+2026-12-13T19:28:33+00:00	lab/same-region-forged-sni.txt	90
+2026-12-13T19:24:33+00:00	lab/same-region-forged-sni.txt	96
+2026-12-13T19:20:33+00:00	lab/same-region-forged-sni.txt	90
+2026-12-13T19:36:33+00:00	lab/same-region-path-style.txt	90
+2026-12-13T19:32:33+00:00	lab/same-region-path-style.txt	90
+2026-12-13T19:28:33+00:00	lab/same-region-path-style.txt	90
+2026-12-13T19:24:33+00:00	lab/same-region-path-style.txt	96
+2026-12-13T19:20:34+00:00	lab/same-region-path-style.txt	90
+2026-12-13T19:36:33+00:00	lab/same-region.txt	90
+2026-12-13T19:32:33+00:00	lab/same-region.txt	90
+2026-12-13T19:28:33+00:00	lab/same-region.txt	90
+2026-12-13T19:24:33+00:00	lab/same-region.txt	96
+2026-12-13T19:20:33+00:00	lab/same-region.txt	90

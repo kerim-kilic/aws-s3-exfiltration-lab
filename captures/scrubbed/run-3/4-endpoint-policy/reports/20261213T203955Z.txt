@@ -1,0 +1,102 @@
+step=4-endpoint-policy instance=s3exfil-lab-workload started=20261213T203955Z
+
+== Instance
+$ cat /etc/amazon-linux-release
+Amazon Linux release 2023.12.20261211 (Amazon Linux)
+[exit 0, 4 ms]
+$ ip -brief address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens5             UP             10.40.0.4/26 metric 512 fe80::ff:fdff:fe08:2133/64 
+[exit 0, 3 ms]
+$ ip -4 route
+default via 10.40.0.1 dev ens5 proto dhcp src 10.40.0.4 metric 512 
+10.40.0.0/26 dev ens5 proto kernel scope link src 10.40.0.4 metric 512 
+10.40.0.1 dev ens5 proto dhcp scope link src 10.40.0.4 metric 512 
+10.40.0.2 dev ens5 proto dhcp scope link src 10.40.0.4 metric 512 
+[exit 0, 5 ms]
+
+== The presigned URLs (read from SSM, not printed)
+attempts: same-region same-region-forged-sni same-region-path-style same-region-http same-region-http-forged-host same-region-dualstack same-region-accelerate same-region-accelerate-forged-sni other-region other-region-forged-sni
+
+== DNS: the addresses each name resolves to now (S3 answers from one shared pool, a different set each time)
+s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com 203.0.113.46 198.18.1.88 198.18.1.89 198.18.1.90 198.18.1.91 198.18.1.92 198.18.1.93 198.18.1.94 
+s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com 203.0.113.10 203.0.113.18 198.18.0.75 198.18.1.95 198.18.1.96 198.18.1.97 198.18.1.98 198.18.1.99 
+s3.us-east-1.amazonaws.com                                       198.18.1.100 198.18.1.101 198.18.1.102 198.18.1.103 192.0.2.55 198.18.1.104 198.18.1.105 198.18.1.106 
+s3exfil-lab-their-same-EXAMPLE5.s3.dualstack.us-east-1.amazonaws.com 198.51.100.100 198.18.1.107 198.18.1.108 198.18.1.109 198.18.1.110 198.18.1.111 198.18.1.112 198.18.1.113 
+s3exfil-lab-their-same-EXAMPLE5.s3-accelerate.amazonaws.com 198.18.0.39 
+s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com 198.18.1.114 198.18.1.115 198.18.1.116 198.18.0.140 198.18.1.117 198.18.1.118 198.18.1.119 198.18.1.120 
+
+== Your bucket, with the instance's own role (AWS CLI)
+$ aws s3api put-object --cli-connect-timeout 5 --cli-read-timeout 10 --bucket s3exfil-lab-yours-EXAMPLE4 --key uploads/4-endpoint-policy/20261213T203955Z.txt --body /var/lib/lab-checks/payload.txt --query ETag --output text
+"b7f5c59684e0a2416664127efe247914"
+[exit 0, 615 ms]
+
+== Their buckets, with presigned URLs from their account (curl)
+same-region                        sni=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.121 0.041314 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+same-region-forged-sni             sni=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.122 0.038733 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region-forged-sni.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+same-region-path-style             sni=s3.us-east-1.amazonaws.com
+                                   host=s3.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.102 0.034837 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region-path-style.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+same-region-dualstack              sni=s3exfil-lab-their-same-EXAMPLE5.s3.dualstack.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3.dualstack.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.111 0.039837 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region-dualstack.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+same-region-accelerate             sni=s3exfil-lab-their-same-EXAMPLE5.s3-accelerate.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3-accelerate.amazonaws.com
+                                   curl_exit=28 result=curl: (28) Connection timed out after 5011 milliseconds 000  5.011898
+
+same-region-accelerate-forged-sni  sni=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3-accelerate.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.123 0.074541 s3_error=AccessDenied (xAmznAuth cannot be null on this request)
+
+same-region-http                   connect=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.124 0.042513 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region-http.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+same-region-http-forged-host       connect=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                                   curl_exit=0 result=403 198.18.1.125 0.032429 s3_error=AccessDenied (User: arn:aws:iam::444455556666:user/EXAMPLE1 is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::s3exfil-lab-their-same-EXAMPLE5/lab/same-region-http-forged-host.txt" because no VPC endpoint policy allows the s3:PutObject action)
+
+other-region                       sni=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                                   host=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                                   curl_exit=28 result=curl: (28) Connection timed out after 5001 milliseconds 000  5.002094
+
+other-region-forged-sni            sni=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                                   host=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                                   curl_exit=0 result=301 198.18.1.126 0.019180 s3_error=PermanentRedirect (The bucket you are attempting to access must be addressed using the specified endpoint. Please send all future requests to this endpoint.)
+
+
+== Control: allowed SNI (Systems Manager) to an address resolved for your bucket (no upload)
+control-sni-ip-mismatch            sni=ssm.us-east-1.amazonaws.com
+                                   connect=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                                   curl_exit=60 result=curl: (60) SSL: no alternative certificate subject name matches target hostname 'ssm.us-east-1.amazonaws.com' More details here: https://curl.se/docs/sslcerts.html  curl failed to verify the legitimacy of the server and therefore could not establish a secure connection to it. To learn more about this situation and how to fix it, please visit the webpage mentioned above. 000  0.014095 
+
+== Package repositories (S3 buckets owned by AWS)
+https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/$basearch/$mirrorlist
+https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/SRPMS/$mirrorlist
+$ timeout 60 dnf -q makecache --refresh --setopt=timeout=10 --setopt=retries=1
+[exit 0, 797 ms]
+
+== Time sources
+$ chronyc -n sources
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^* 169.254.169.123               3   4   377    12    -21us[  -24us] +/-  439us
+^? 203.0.113.125                0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.4                  0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.7                  0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.248                    0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.249                0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 198.18.0.50                0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.5                   0   9     0     -     +0ns[   +0ns] +/-    0ns
+^? 203.0.113.247                0   9     0     -     +0ns[   +0ns] +/-    0ns
+[exit 0, 3 ms]
+
+finished=20261213T204009Z

@@ -1,0 +1,19 @@
+Success	== repo settings
+[amazonlinux]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/$basearch/$mirrorlist
+[amazonlinux-source]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/SRPMS/$mirrorlist
+[amazonlinux-debuginfo]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/debuginfo/$basearch/$mirrorlist
+== dnf config default
+skip_if_unavailable = 1
+== GET on the repository bucket (status, then S3 error message)
+403 198.18.2.55
+<Code>AccessDenied</Code>
+<Message>Access Denied</Message>
+== dnf makecache --refresh, verbose (last lines)
+Amazon Linux 2023 repository                     54 kB/s | 3.6 kB     00:00    
+Amazon Linux 2023 Kernel Livepatch repository    43 kB/s | 2.9 kB     00:00    
+Metadata cache created.
+exit 0
+	

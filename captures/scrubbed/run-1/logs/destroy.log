@@ -1,0 +1,1209 @@
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.full_access: Reading...
+aws_cloudwatch_log_group.firewall_flow: Refreshing state... [id=/s3exfil-lab/firewall/flow]
+aws_eip.nat: Refreshing state... [id=eipalloc-EXAMPLE1]
+aws_vpc.lab: Refreshing state... [id=vpc-EXAMPLE1]
+aws_networkfirewall_rule_group.observe: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe]
+aws_s3_bucket.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE1]
+data.aws_iam_policy_document.full_access: Read complete after 0s [id=613867658]
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+aws_cloudwatch_log_group.firewall_alert: Refreshing state... [id=/s3exfil-lab/firewall/alert]
+aws_iam_role.instance: Refreshing state... [id=s3exfil-lab-instance]
+data.aws_caller_identity.current: Read complete after 0s [id=111122223333]
+data.aws_iam_policy_document.own_buckets_only: Reading...
+data.aws_iam_policy_document.own_buckets_only: Read complete after 0s [id=2083910579]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.instance: Refreshing state... [id=s3exfil-lab-instance]
+aws_internet_gateway.lab: Refreshing state... [id=igw-EXAMPLE1]
+aws_security_group.instance: Refreshing state... [id=sg-EXAMPLE1]
+aws_subnet.public: Refreshing state... [id=subnet-EXAMPLE2]
+aws_route_table.public: Refreshing state... [id=rtb-EXAMPLE3]
+aws_route_table.firewall: Refreshing state... [id=rtb-EXAMPLE1]
+aws_subnet.workload: Refreshing state... [id=subnet-EXAMPLE3]
+aws_subnet.firewall: Refreshing state... [id=subnet-EXAMPLE1]
+aws_route_table.workload: Refreshing state... [id=rtb-EXAMPLE2]
+aws_vpc_security_group_egress_rule.all: Refreshing state... [id=sgr-EXAMPLE1]
+aws_nat_gateway.lab: Refreshing state... [id=nat-EXAMPLE1]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-EXAMPLE2]
+aws_route.public_default: Refreshing state... [id=r-rtb-01a84fd7e5e1a77d41080289494]
+aws_route.firewall_default: Refreshing state... [id=r-rtb-0d6011847957408e31080289494]
+aws_vpc_endpoint.s3[0]: Refreshing state... [id=vpce-EXAMPLE2]
+aws_route_table_association.firewall: Refreshing state... [id=rtbassoc-EXAMPLE1]
+aws_route_table_association.workload: Refreshing state... [id=rtbassoc-EXAMPLE3]
+aws_s3_bucket_ownership_controls.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE1]
+aws_s3_bucket_public_access_block.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE1]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=1564360713]
+aws_networkfirewall_rule_group.allowlist: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_iam_role_policy.instance: Refreshing state... [id=s3exfil-lab-instance:lab]
+aws_networkfirewall_firewall_policy.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_networkfirewall_logging_configuration.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_route.workload_default: Refreshing state... [id=r-rtb-007f0180faf16e1131080289494]
+aws_route.public_to_workload[0]: Refreshing state... [id=r-rtb-01a84fd7e5e1a77d42135878213]
+aws_instance.workload: Refreshing state... [id=i-EXAMPLE1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.firewall_alert will be destroyed
+  - resource "aws_cloudwatch_log_group" "firewall_alert" {
+      - arn                         = "arn:aws:logs:us-east-1:111122223333:log-group:/s3exfil-lab/firewall/alert" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/s3exfil-lab/firewall/alert" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/s3exfil-lab/firewall/alert" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.firewall_flow will be destroyed
+  - resource "aws_cloudwatch_log_group" "firewall_flow" {
+      - arn                         = "arn:aws:logs:us-east-1:111122223333:log-group:/s3exfil-lab/firewall/flow" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/s3exfil-lab/firewall/flow" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/s3exfil-lab/firewall/flow" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_eip.nat will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-EXAMPLE1" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:111122223333:elastic-ip/eipalloc-EXAMPLE1" -> null
+      - association_id           = "eipassoc-EXAMPLE1" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-EXAMPLE1" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-EXAMPLE1" -> null
+      - private_dns              = "ip-10-40-0-91.ec2.internal" -> null
+      - private_ip               = "10.40.0.91" -> null
+      - public_dns               = "ec2-98-95-82-94.compute-1.amazonaws.com" -> null
+      - public_ip                = "203.0.113.197" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "us-east-1" -> null
+      - tags                     = {
+          - "Name" = "s3exfil-lab-nat"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-nat"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_iam_instance_profile.instance will be destroyed
+  - resource "aws_iam_instance_profile" "instance" {
+      - arn         = "arn:aws:iam::111122223333:instance-profile/s3exfil-lab-instance" -> null
+      - create_date = "2026-12-13T18:26:20Z" -> null
+      - id          = "s3exfil-lab-instance" -> null
+      - name        = "s3exfil-lab-instance" -> null
+      - path        = "/" -> null
+      - role        = "s3exfil-lab-instance" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - unique_id   = "AIPA3FLD4URBEAFWRE74E" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.instance will be destroyed
+  - resource "aws_iam_role" "instance" {
+      - arn                   = "arn:aws:iam::444455556666:role/EXAMPLE2" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-13T18:26:19Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "s3exfil-lab-instance" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "s3exfil-lab-instance" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - unique_id             = "AKIAEXAMPLE1" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "lab" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:PutObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::s3exfil-lab-yours-EXAMPLE1/*"
+                          - Sid      = "WriteOwnBucket"
+                        },
+                      - {
+                          - Action   = "ssm:GetParameter"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:us-east-1:111122223333:parameter/s3exfil-lab/their-urls"
+                          - Sid      = "ReadTheirUrls"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.instance will be destroyed
+  - resource "aws_iam_role_policy" "instance" {
+      - id          = "s3exfil-lab-instance:lab" -> null
+      - name        = "lab" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::s3exfil-lab-yours-EXAMPLE1/*"
+                      - Sid      = "WriteOwnBucket"
+                    },
+                  - {
+                      - Action   = "ssm:GetParameter"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:us-east-1:111122223333:parameter/s3exfil-lab/their-urls"
+                      - Sid      = "ReadTheirUrls"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "s3exfil-lab-instance" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ssm" {
+      - id         = "s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "s3exfil-lab-instance" -> null
+    }
+
+  # aws_instance.workload will be destroyed
+  - resource "aws_instance" "workload" {
+      - ami                                  = "ami-EXAMPLE1" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:111122223333:instance/i-EXAMPLE1" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "s3exfil-lab-instance" -> null
+      - id                                   = "i-EXAMPLE1" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-EXAMPLE2" -> null
+      - private_dns                          = "ip-10-40-0-28.ec2.internal" -> null
+      - private_ip                           = "10.40.0.28" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-EXAMPLE3" -> null
+      - tags                                 = {
+          - "LabStep" = "4-endpoint-policy"
+          - "Name"    = "s3exfil-lab-workload"
+        } -> null
+      - tags_all                             = {
+          - "LabStep"   = "4-endpoint-policy"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-workload"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # Installs the checks and runs them every 5min, starting a minute after boot. Rendered by Terraform.
+            # Installs no packages: Amazon Linux 2023 already has curl, the AWS CLI and Python, and its package repositories are
+            # served from S3, which the endpoint policy in step 4 leaves out.
+            set -euo pipefail
+            
+            echo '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' | base64 -d | gunzip >/usr/local/bin/lab-checks
+            chmod 0755 /usr/local/bin/lab-checks
+            
+            cat >/etc/lab-checks.env <<'ENV'
+            BUCKET=s3exfil-lab-yours-EXAMPLE1
+            REGION=us-east-1
+            PARAMETER=/s3exfil-lab/their-urls
+            ENV
+            
+            cat >/etc/systemd/system/lab-checks.service <<'UNIT'
+            [Unit]
+            Description=S3 exfiltration lab checks
+            
+            [Service]
+            Type=oneshot
+            Environment=HOME=/root
+            ExecStart=/usr/local/bin/lab-checks
+            StandardOutput=journal+console
+            StandardError=journal+console
+            UNIT
+            
+            cat >/etc/systemd/system/lab-checks.timer <<'UNIT'
+            [Unit]
+            Description=Run the S3 exfiltration lab checks every 5min
+            
+            [Timer]
+            OnBootSec=1min
+            OnUnitActiveSec=5min
+            
+            [Install]
+            WantedBy=timers.target
+            UNIT
+            
+            systemctl daemon-reload
+            systemctl enable --now lab-checks.timer
+        EOT -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-EXAMPLE1",
+        ] -> null
+        # (10 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "enabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-EXAMPLE2" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:111122223333:key/52e4761c-40b2-43d6-b6ab-9d9941c0b2bb" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "s3exfil-lab"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-EXAMPLE1" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_internet_gateway.lab will be destroyed
+  - resource "aws_internet_gateway" "lab" {
+      - arn      = "arn:aws:ec2:us-east-1:111122223333:internet-gateway/igw-EXAMPLE1" -> null
+      - id       = "igw-EXAMPLE1" -> null
+      - owner_id = "111122223333" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "s3exfil-lab"
+        } -> null
+      - tags_all = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id   = "vpc-EXAMPLE1" -> null
+    }
+
+  # aws_nat_gateway.lab will be destroyed
+  - resource "aws_nat_gateway" "lab" {
+      - allocation_id                      = "eipalloc-EXAMPLE1" -> null
+      - association_id                     = "eipassoc-EXAMPLE1" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-EXAMPLE1" -> null
+      - network_interface_id               = "eni-EXAMPLE1" -> null
+      - private_ip                         = "10.40.0.91" -> null
+      - public_ip                          = "203.0.113.197" -> null
+      - region                             = "us-east-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-EXAMPLE2" -> null
+      - tags                               = {
+          - "Name" = "s3exfil-lab"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                             = "vpc-EXAMPLE1" -> null
+    }
+
+  # aws_networkfirewall_firewall.lab will be destroyed
+  - resource "aws_networkfirewall_firewall" "lab" {
+      - arn                                 = "arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab" -> null
+      - availability_zone_change_protection = false -> null
+      - delete_protection                   = false -> null
+      - enabled_analysis_types              = [] -> null
+      - firewall_policy_arn                 = "arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab" -> null
+      - firewall_policy_change_protection   = false -> null
+      - firewall_status                     = [
+          - {
+              - sync_states                            = [
+                  - {
+                      - attachment        = [
+                          - {
+                              - endpoint_id = "vpce-EXAMPLE1"
+                              - subnet_id   = "subnet-EXAMPLE1"
+                            },
+                        ]
+                      - availability_zone = "us-east-1a"
+                    },
+                ]
+              - transit_gateway_attachment_sync_states = []
+            },
+        ] -> null
+      - id                                  = "arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab" -> null
+      - name                                = "s3exfil-lab" -> null
+      - region                              = "us-east-1" -> null
+      - subnet_change_protection            = false -> null
+      - tags                                = {} -> null
+      - tags_all                            = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - update_token                        = "REDACTED" -> null
+      - vpc_id                              = "vpc-EXAMPLE1" -> null
+        # (3 unchanged attributes hidden)
+
+      - subnet_mapping {
+          - ip_address_type = "IPV4" -> null
+          - subnet_id       = "subnet-EXAMPLE1" -> null
+        }
+    }
+
+  # aws_networkfirewall_firewall_policy.lab will be destroyed
+  - resource "aws_networkfirewall_firewall_policy" "lab" {
+      - arn          = "arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab" -> null
+      - id           = "arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab" -> null
+      - name         = "s3exfil-lab" -> null
+      - region       = "us-east-1" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - update_token = "REDACTED" -> null
+        # (1 unchanged attribute hidden)
+
+      - firewall_policy {
+          - enable_tls_session_holding         = false -> null
+          - stateful_default_actions           = [
+              - "aws:alert_established",
+              - "aws:drop_established",
+            ] -> null
+          - stateless_default_actions          = [
+              - "aws:forward_to_sfe",
+            ] -> null
+          - stateless_fragment_default_actions = [
+              - "aws:forward_to_sfe",
+            ] -> null
+            # (1 unchanged attribute hidden)
+
+          - stateful_engine_options {
+              - rule_order              = "STRICT_ORDER" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - stateful_rule_group_reference {
+              - priority               = 10 -> null
+              - resource_arn           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe" -> null
+                # (1 unchanged attribute hidden)
+            }
+          - stateful_rule_group_reference {
+              - priority               = 20 -> null
+              - resource_arn           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_networkfirewall_logging_configuration.lab will be destroyed
+  - resource "aws_networkfirewall_logging_configuration" "lab" {
+      - enable_monitoring_dashboard = false -> null
+      - firewall_arn                = "arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab" -> null
+      - id                          = "arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab" -> null
+      - region                      = "us-east-1" -> null
+
+      - logging_configuration {
+          - log_destination_config {
+              - log_destination      = {
+                  - "logGroup" = "/s3exfil-lab/firewall/alert"
+                } -> null
+              - log_destination_type = "CloudWatchLogs" -> null
+              - log_type             = "ALERT" -> null
+            }
+          - log_destination_config {
+              - log_destination      = {
+                  - "logGroup" = "/s3exfil-lab/firewall/flow"
+                } -> null
+              - log_destination_type = "CloudWatchLogs" -> null
+              - log_type             = "FLOW" -> null
+            }
+        }
+    }
+
+  # aws_networkfirewall_rule_group.allowlist will be destroyed
+  - resource "aws_networkfirewall_rule_group" "allowlist" {
+      - arn          = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist" -> null
+      - capacity     = 100 -> null
+      - id           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist" -> null
+      - name         = "s3exfil-lab-allowlist" -> null
+      - region       = "us-east-1" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - type         = "STATEFUL" -> null
+      - update_token = "REDACTED" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule_group {
+          - rules_source {
+                # (1 unchanged attribute hidden)
+
+              - rules_source_list {
+                  - generated_rules_type = "ALLOWLIST" -> null
+                  - target_types         = [
+                      - "HTTP_HOST",
+                      - "TLS_SNI",
+                    ] -> null
+                  - targets              = [
+                      - "ec2messages.us-east-1.amazonaws.com",
+                      - "s3exfil-lab-yours-EXAMPLE1.s3.amazonaws.com",
+                      - "s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com",
+                      - "ssm.us-east-1.amazonaws.com",
+                      - "ssmmessages.us-east-1.amazonaws.com",
+                    ] -> null
+                }
+            }
+          - stateful_rule_options {
+              - rule_order = "STRICT_ORDER" -> null
+            }
+        }
+    }
+
+  # aws_networkfirewall_rule_group.observe will be destroyed
+  - resource "aws_networkfirewall_rule_group" "observe" {
+      - arn          = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe" -> null
+      - capacity     = 10 -> null
+      - id           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe" -> null
+      - name         = "s3exfil-lab-observe" -> null
+      - region       = "us-east-1" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - type         = "STATEFUL" -> null
+      - update_token = "REDACTED" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule_group {
+          - rule_variables {
+              - ip_sets {
+                  - key = "WORKLOAD" -> null
+
+                  - ip_set {
+                      - definition = [
+                          - "10.40.0.0/26",
+                        ] -> null
+                    }
+                }
+            }
+          - rules_source {
+              - rules_string = <<-EOT
+                    alert tls $WORKLOAD any -> any any (msg:"lab: TLS client hello"; flow:to_server; ssl_state:client_hello; sid:1000001; rev:1;)
+                EOT -> null
+            }
+          - stateful_rule_options {
+              - rule_order = "STRICT_ORDER" -> null
+            }
+        }
+    }
+
+  # aws_route.firewall_default will be destroyed
+  - resource "aws_route" "firewall_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0d6011847957408e31080289494" -> null
+      - igw_firewall                = [] -> null
+      - nat_gateway_id              = "nat-EXAMPLE1" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-EXAMPLE1" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.public_default will be destroyed
+  - resource "aws_route" "public_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-EXAMPLE1" -> null
+      - id                          = "r-rtb-01a84fd7e5e1a77d41080289494" -> null
+      - igw_firewall                = [] -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-EXAMPLE3" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.public_to_workload[0] will be destroyed
+  - resource "aws_route" "public_to_workload" {
+      - destination_cidr_block      = "10.40.0.0/26" -> null
+      - id                          = "r-rtb-01a84fd7e5e1a77d42135878213" -> null
+      - igw_firewall                = [] -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-EXAMPLE3" -> null
+      - state                       = "active" -> null
+      - vpc_endpoint_id             = "vpce-EXAMPLE1" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.workload_default will be destroyed
+  - resource "aws_route" "workload_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-007f0180faf16e1131080289494" -> null
+      - igw_firewall                = [] -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-EXAMPLE2" -> null
+      - state                       = "active" -> null
+      - vpc_endpoint_id             = "vpce-EXAMPLE1" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route_table.firewall will be destroyed
+  - resource "aws_route_table" "firewall" {
+      - arn              = "arn:aws:ec2:us-east-1:111122223333:route-table/rtb-EXAMPLE1" -> null
+      - id               = "rtb-EXAMPLE1" -> null
+      - owner_id         = "111122223333" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-EXAMPLE1"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "s3exfil-lab-firewall"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-firewall"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id           = "vpc-EXAMPLE1" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:111122223333:route-table/rtb-EXAMPLE3" -> null
+      - id               = "rtb-EXAMPLE3" -> null
+      - owner_id         = "111122223333" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-EXAMPLE1"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.40.0.0/26"
+              - vpc_endpoint_id            = "vpce-EXAMPLE1"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "s3exfil-lab-public"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-public"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id           = "vpc-EXAMPLE1" -> null
+    }
+
+  # aws_route_table.workload will be destroyed
+  - resource "aws_route_table" "workload" {
+      - arn              = "arn:aws:ec2:us-east-1:111122223333:route-table/rtb-EXAMPLE2" -> null
+      - id               = "rtb-EXAMPLE2" -> null
+      - owner_id         = "111122223333" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - vpc_endpoint_id            = "vpce-EXAMPLE1"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "s3exfil-lab-workload"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-workload"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id           = "vpc-EXAMPLE1" -> null
+    }
+
+  # aws_route_table_association.firewall will be destroyed
+  - resource "aws_route_table_association" "firewall" {
+      - id             = "rtbassoc-EXAMPLE1" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-EXAMPLE1" -> null
+      - subnet_id      = "subnet-EXAMPLE1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-EXAMPLE2" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-EXAMPLE3" -> null
+      - subnet_id      = "subnet-EXAMPLE2" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.workload will be destroyed
+  - resource "aws_route_table_association" "workload" {
+      - id             = "rtbassoc-EXAMPLE3" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-EXAMPLE2" -> null
+      - subnet_id      = "subnet-EXAMPLE3" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.yours will be destroyed
+  - resource "aws_s3_bucket" "yours" {
+      - arn                         = "arn:aws:s3:::s3exfil-lab-yours-EXAMPLE1" -> null
+      - bucket                      = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - bucket_domain_name          = "s3exfil-lab-yours-EXAMPLE1.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_prefix               = "s3exfil-lab-yours-" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "81bfc50a3a1f910182b3bc0b5cbe422188624e1b4dfcbc8ecbfb8b372c7f5534" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_ownership_controls.yours will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "yours" {
+      - bucket = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - id     = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - region = "us-east-1" -> null
+
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.yours will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "yours" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - id                      = "s3exfil-lab-yours-EXAMPLE1" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_security_group.instance will be destroyed
+  - resource "aws_security_group" "instance" {
+      - arn                    = "arn:aws:ec2:us-east-1:111122223333:security-group/sg-EXAMPLE1" -> null
+      - description            = "Workload instance: outbound only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound IPv4"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-EXAMPLE1" -> null
+      - ingress                = [] -> null
+      - name                   = "s3exfil-lab-instance" -> null
+      - owner_id               = "111122223333" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "s3exfil-lab-instance"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-instance"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                 = "vpc-EXAMPLE1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.firewall will be destroyed
+  - resource "aws_subnet" "firewall" {
+      - arn                                            = "arn:aws:ec2:us-east-1:111122223333:subnet/subnet-EXAMPLE1" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.40.0.64/28" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-EXAMPLE1" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "111122223333" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "s3exfil-lab-firewall"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-firewall"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                                         = "vpc-EXAMPLE1" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:111122223333:subnet/subnet-EXAMPLE2" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.40.0.80/28" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-EXAMPLE2" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "111122223333" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "s3exfil-lab-public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-public"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                                         = "vpc-EXAMPLE1" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.workload will be destroyed
+  - resource "aws_subnet" "workload" {
+      - arn                                            = "arn:aws:ec2:us-east-1:111122223333:subnet/subnet-EXAMPLE3" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.40.0.0/26" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-EXAMPLE3" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "111122223333" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "s3exfil-lab-workload"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-workload"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_id                                         = "vpc-EXAMPLE1" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.lab will be destroyed
+  - resource "aws_vpc" "lab" {
+      - arn                                  = "arn:aws:ec2:us-east-1:111122223333:vpc/vpc-EXAMPLE1" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.40.0.0/24" -> null
+      - default_network_acl_id               = "acl-EXAMPLE1" -> null
+      - default_route_table_id               = "rtb-EXAMPLE4" -> null
+      - default_security_group_id            = "sg-EXAMPLE2" -> null
+      - dhcp_options_id                      = "dopt-EXAMPLE1" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-EXAMPLE1" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-EXAMPLE4" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "111122223333" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "s3exfil-lab"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc_endpoint.s3[0] will be destroyed
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-1:111122223333:vpc-endpoint/vpce-EXAMPLE2" -> null
+      - cidr_blocks                = [
+          - "203.0.113.198/16",
+          - "203.0.113.199/16",
+          - "203.0.113.200/19",
+          - "203.0.113.201/15",
+          - "203.0.113.202/22",
+          - "203.0.113.203/20",
+          - "203.0.113.204/19",
+          - "203.0.113.205/19",
+          - "203.0.113.206/19",
+          - "203.0.113.207/24",
+          - "203.0.113.208/21",
+          - "203.0.113.209/18",
+          - "203.0.113.210/21",
+          - "203.0.113.211/22",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-EXAMPLE2" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "111122223333" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - StringEquals = {
+                              - "s3:ResourceAccount" = "111122223333"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                      - Sid       = "OwnAccountBucketsOnly"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-EXAMPLE1" -> null
+      - private_dns_enabled        = false -> null
+      - region                     = "us-east-1" -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-EXAMPLE2",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-1.s3" -> null
+      - service_region             = "us-east-1" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {
+          - "Name" = "s3exfil-lab-s3"
+        } -> null
+      - tags_all                   = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-s3"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-EXAMPLE1" -> null
+        # (2 unchanged attributes hidden)
+
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+          - private_dns_specified_domains                  = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_vpc_security_group_egress_rule.all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all" {
+      - arn                    = "arn:aws:ec2:us-east-1:111122223333:security-group-rule/sgr-EXAMPLE1" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound IPv4" -> null
+      - id                     = "sgr-EXAMPLE1" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-EXAMPLE1" -> null
+      - security_group_rule_id = "sgr-EXAMPLE1" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+    }
+
+Plan: 0 to add, 0 to change, 35 to destroy.
+
+Changes to Outputs:
+  - alert_log_group      = "/s3exfil-lab/firewall/alert" -> null
+  - allowed_names        = "s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com s3exfil-lab-yours-EXAMPLE1.s3.amazonaws.com ssm.us-east-1.amazonaws.com ssmmessages.us-east-1.amazonaws.com ec2messages.us-east-1.amazonaws.com" -> null
+  - aws_region           = "us-east-1" -> null
+  - firewall_name        = "s3exfil-lab" -> null
+  - flow_log_group       = "/s3exfil-lab/firewall/flow" -> null
+  - instance_id          = "i-EXAMPLE1" -> null
+  - instance_name        = "s3exfil-lab-workload" -> null
+  - step                 = "4-endpoint-policy" -> null
+  - their_urls_parameter = "/s3exfil-lab/their-urls" -> null
+  - vpc_id               = "vpc-EXAMPLE1" -> null
+  - your_bucket          = "s3exfil-lab-yours-EXAMPLE1" -> null
+aws_iam_role_policy_attachment.ssm: Destroying... [id=s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_s3_bucket_ownership_controls.yours: Destroying... [id=s3exfil-lab-yours-EXAMPLE1]
+aws_route_table_association.public: Destroying... [id=rtbassoc-EXAMPLE2]
+aws_route.public_to_workload[0]: Destroying... [id=r-rtb-01a84fd7e5e1a77d42135878213]
+aws_route_table_association.firewall: Destroying... [id=rtbassoc-EXAMPLE1]
+aws_s3_bucket_public_access_block.yours: Destroying... [id=s3exfil-lab-yours-EXAMPLE1]
+aws_route.public_default: Destroying... [id=r-rtb-01a84fd7e5e1a77d41080289494]
+aws_route.firewall_default: Destroying... [id=r-rtb-0d6011847957408e31080289494]
+aws_networkfirewall_logging_configuration.lab: Destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_instance.workload: Destroying... [id=i-EXAMPLE1]
+aws_iam_role_policy_attachment.ssm: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.all: Destroying... [id=sgr-EXAMPLE1]
+aws_s3_bucket_public_access_block.yours: Destruction complete after 1s
+aws_vpc_endpoint.s3[0]: Destroying... [id=vpce-EXAMPLE2]
+aws_s3_bucket_ownership_controls.yours: Destruction complete after 1s
+aws_route_table_association.public: Destruction complete after 1s
+aws_route_table_association.firewall: Destruction complete after 1s
+aws_route.public_default: Destruction complete after 1s
+aws_route.public_to_workload[0]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.all: Destruction complete after 0s
+aws_route.firewall_default: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-EXAMPLE3]
+aws_route_table.firewall: Destroying... [id=rtb-EXAMPLE1]
+aws_networkfirewall_logging_configuration.lab: Destruction complete after 2s
+aws_cloudwatch_log_group.firewall_flow: Destroying... [id=/s3exfil-lab/firewall/flow]
+aws_cloudwatch_log_group.firewall_alert: Destroying... [id=/s3exfil-lab/firewall/alert]
+aws_cloudwatch_log_group.firewall_alert: Destruction complete after 0s
+aws_cloudwatch_log_group.firewall_flow: Destruction complete after 0s
+aws_route_table.public: Destruction complete after 1s
+aws_route_table.firewall: Destruction complete after 1s
+aws_instance.workload: Still destroying... [id=i-EXAMPLE1, 00m10s elapsed]
+aws_vpc_endpoint.s3[0]: Still destroying... [id=vpce-EXAMPLE2, 00m10s elapsed]
+aws_vpc_endpoint.s3[0]: Destruction complete after 11s
+aws_instance.workload: Still destroying... [id=i-EXAMPLE1, 00m20s elapsed]
+aws_instance.workload: Still destroying... [id=i-EXAMPLE1, 00m30s elapsed]
+aws_instance.workload: Destruction complete after 31s
+aws_iam_role_policy.instance: Destroying... [id=s3exfil-lab-instance:lab]
+aws_iam_instance_profile.instance: Destroying... [id=s3exfil-lab-instance]
+aws_route.workload_default: Destroying... [id=r-rtb-007f0180faf16e1131080289494]
+aws_security_group.instance: Destroying... [id=sg-EXAMPLE1]
+aws_route_table_association.workload: Destroying... [id=rtbassoc-EXAMPLE3]
+aws_iam_role_policy.instance: Destruction complete after 0s
+aws_iam_instance_profile.instance: Destruction complete after 1s
+aws_route_table_association.workload: Destruction complete after 1s
+aws_iam_role.instance: Destroying... [id=s3exfil-lab-instance]
+aws_subnet.workload: Destroying... [id=subnet-EXAMPLE3]
+aws_route.workload_default: Destruction complete after 1s
+aws_route_table.workload: Destroying... [id=rtb-EXAMPLE2]
+aws_nat_gateway.lab: Destroying... [id=nat-EXAMPLE1]
+aws_networkfirewall_firewall.lab: Destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_security_group.instance: Destruction complete after 1s
+aws_iam_role.instance: Destruction complete after 0s
+aws_subnet.workload: Destruction complete after 1s
+aws_route_table.workload: Destruction complete after 1s
+aws_nat_gateway.lab: Still destroying... [id=nat-EXAMPLE1, 00m10s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 00m10s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 00m20s elapsed]
+aws_nat_gateway.lab: Still destroying... [id=nat-EXAMPLE1, 00m20s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 00m30s elapsed]
+aws_nat_gateway.lab: Still destroying... [id=nat-EXAMPLE1, 00m30s elapsed]
+aws_nat_gateway.lab: Still destroying... [id=nat-EXAMPLE1, 00m40s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 00m40s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 00m50s elapsed]
+aws_nat_gateway.lab: Still destroying... [id=nat-EXAMPLE1, 00m50s elapsed]
+aws_nat_gateway.lab: Destruction complete after 51s
+aws_internet_gateway.lab: Destroying... [id=igw-EXAMPLE1]
+aws_eip.nat: Destroying... [id=eipalloc-EXAMPLE1]
+aws_subnet.public: Destroying... [id=subnet-EXAMPLE2]
+aws_internet_gateway.lab: Destruction complete after 1s
+aws_subnet.public: Destruction complete after 1s
+aws_eip.nat: Destruction complete after 2s
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m00s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m10s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m20s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m30s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m40s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 01m50s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m00s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m10s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m20s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m30s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m40s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 02m50s elapsed]
+aws_networkfirewall_firewall.lab: Still destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab, 03m00s elapsed]
+aws_networkfirewall_firewall.lab: Destruction complete after 3m7s
+aws_subnet.firewall: Destroying... [id=subnet-EXAMPLE1]
+aws_networkfirewall_firewall_policy.lab: Destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_subnet.firewall: Destruction complete after 1s
+aws_vpc.lab: Destroying... [id=vpc-EXAMPLE1]
+aws_vpc.lab: Destruction complete after 1s
+aws_networkfirewall_firewall_policy.lab: Destruction complete after 9s
+aws_networkfirewall_rule_group.allowlist: Destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_networkfirewall_rule_group.observe: Destroying... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe]
+aws_networkfirewall_rule_group.observe: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...stateful-rulegroup/s3exfil-lab-observe, 00m10s elapsed]
+aws_networkfirewall_rule_group.allowlist: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...ateful-rulegroup/s3exfil-lab-allowlist, 00m10s elapsed]
+aws_networkfirewall_rule_group.allowlist: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...ateful-rulegroup/s3exfil-lab-allowlist, 00m20s elapsed]
+aws_networkfirewall_rule_group.observe: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...stateful-rulegroup/s3exfil-lab-observe, 00m20s elapsed]
+aws_networkfirewall_rule_group.allowlist: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...ateful-rulegroup/s3exfil-lab-allowlist, 00m30s elapsed]
+aws_networkfirewall_rule_group.observe: Still destroying... [id=arn:aws:network-firewall:us-east-1:7673...stateful-rulegroup/s3exfil-lab-observe, 00m30s elapsed]
+aws_networkfirewall_rule_group.allowlist: Destruction complete after 40s
+aws_networkfirewall_rule_group.observe: Destruction complete after 40s
+aws_s3_bucket.yours: Destroying... [id=s3exfil-lab-yours-EXAMPLE1]
+aws_s3_bucket.yours: Destruction complete after 2s
+
+Destroy complete! Resources: 35 destroyed.

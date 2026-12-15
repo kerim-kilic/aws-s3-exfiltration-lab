@@ -1,0 +1,30 @@
+Success	== repo settings
+[amazonlinux]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/$basearch/$mirrorlist
+[amazonlinux-source]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/SRPMS/$mirrorlist
+[amazonlinux-debuginfo]
+mirrorlist=https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/debuginfo/$basearch/$mirrorlist
+== dnf config default
+skip_if_unavailable = 1
+== GET on the repository bucket (status, then S3 error message)
+403 198.18.1.76
+<Code>AccessDenied</Code>
+<Message>Access Denied</Message>
+== dnf makecache --refresh, verbose (last lines)
+Amazon Linux 2023 repository                    1.2 kB/s | 243  B     00:00    
+Errors during downloading metadata for repository 'amazonlinux':
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/core/mirrors/2023.12.20261211/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.77)
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/core/mirrors/2023.12.20261211/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.76)
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/core/mirrors/2023.12.20261211/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.78)
+Error: Failed to download metadata for repo 'amazonlinux': Cannot prepare internal mirrorlist: Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/core/mirrors/2023.12.20261211/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.78)
+Amazon Linux 2023 Kernel Livepatch repository   1.4 kB/s | 263  B     00:00    
+Errors during downloading metadata for repository 'kernel-livepatch':
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/kernel-livepatch/mirrors/al2023/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.79)
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/kernel-livepatch/mirrors/al2023/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.80)
+  - Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/kernel-livepatch/mirrors/al2023/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.81)
+Error: Failed to download metadata for repo 'kernel-livepatch': Cannot prepare internal mirrorlist: Status code: 403 for https://al2023-repos-us-east-1-de612dc2.s3.dualstack.us-east-1.amazonaws.com/kernel-livepatch/mirrors/al2023/x86_64/mirror.list?instance_id=i-EXAMPLE3 (IP: 198.18.1.81)
+Ignoring repositories: amazonlinux, kernel-livepatch
+Metadata cache created.
+exit 0
+	

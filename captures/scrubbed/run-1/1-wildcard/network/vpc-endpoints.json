@@ -1,0 +1,8 @@
+[
+    {
+        "Service": "com.amazonaws.vpce.us-east-1.vpce-svc-0103fe9e3d225c97b",
+        "Type": "GatewayLoadBalancer",
+        "State": "available",
+        "Policy": null
+    }
+]

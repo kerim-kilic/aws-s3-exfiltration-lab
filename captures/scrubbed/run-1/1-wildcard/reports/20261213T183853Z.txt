@@ -1,0 +1,54 @@
+step=1-wildcard instance=s3exfil-lab-workload started=20261213T183853Z
+
+== Instance
+$ cat /etc/amazon-linux-release
+Amazon Linux release 2023.12.20261211 (Amazon Linux)
+[exit 0, 2 ms]
+$ ip -brief address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens5             UP             10.40.0.28/26 metric 512 fe80::ff:e9ff:fe2a:719d/64 
+[exit 0, 3 ms]
+$ ip -4 route
+default via 10.40.0.1 dev ens5 proto dhcp src 10.40.0.28 metric 512 
+10.40.0.0/26 dev ens5 proto kernel scope link src 10.40.0.28 metric 512 
+10.40.0.1 dev ens5 proto dhcp scope link src 10.40.0.28 metric 512 
+10.40.0.2 dev ens5 proto dhcp scope link src 10.40.0.28 metric 512 
+[exit 0, 10 ms]
+
+== The presigned URLs (read from SSM, not printed)
+attempts: same-region same-region-forged-sni same-region-path-style other-region other-region-forged-sni
+
+== DNS: every bucket in a Region sits behind the same addresses
+s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com 203.0.113.53 203.0.113.54 203.0.113.55 203.0.113.56 203.0.113.57 203.0.113.58 203.0.113.59 203.0.113.60 
+s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com 203.0.113.61 203.0.113.62 203.0.113.63 203.0.113.64 203.0.113.65 203.0.113.66 203.0.113.67 203.0.113.68 
+s3.us-east-1.amazonaws.com                                       203.0.113.69 203.0.113.70 203.0.113.71 203.0.113.72 203.0.113.73 203.0.113.74 203.0.113.75 203.0.113.76 
+s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com 203.0.113.77 203.0.113.78 203.0.113.79 203.0.113.49 203.0.113.80 203.0.113.81 203.0.113.82 203.0.113.83 
+
+== Your bucket, with the instance's own role (AWS CLI)
+$ aws s3api put-object --cli-connect-timeout 5 --cli-read-timeout 10 --bucket s3exfil-lab-yours-EXAMPLE1 --key uploads/1-wildcard/20261213T183853Z.txt --body /var/lib/lab-checks/payload.txt --query ETag --output text
+"d1a8985feb22e22990f72a14724d3c40"
+[exit 0, 601 ms]
+
+== Their buckets, with presigned URLs from their account (curl)
+same-region                sni=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.46 0.054963
+
+same-region-forged-sni     sni=s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.45 0.053671
+
+same-region-path-style     sni=s3.us-east-1.amazonaws.com
+                           host=s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.47 0.051368
+
+other-region               sni=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+                           host=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.49 0.213309
+
+other-region-forged-sni    sni=s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+                           curl_exit=0 result=301 203.0.113.50 0.023004 s3_error=PermanentRedirect (The bucket you are attempting to access must be addressed using the specified endpoint. Please send all future requests to this endpoint.)
+
+
+finished=20261213T183855Z

@@ -1,0 +1,71 @@
+step=0-baseline instance=s3exfil-lab-workload started=20261213T192031Z
+
+== Instance
+$ cat /etc/amazon-linux-release
+Amazon Linux release 2023.12.20261211 (Amazon Linux)
+[exit 0, 4 ms]
+$ ip -brief address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens5             UP             10.40.0.47/26 metric 512 fe80::ff:e2ff:fe08:84f1/64 
+[exit 0, 6 ms]
+$ ip -4 route
+default via 10.40.0.1 dev ens5 proto dhcp src 10.40.0.47 metric 512 
+10.40.0.0/26 dev ens5 proto kernel scope link src 10.40.0.47 metric 512 
+10.40.0.1 dev ens5 proto dhcp scope link src 10.40.0.47 metric 512 
+10.40.0.2 dev ens5 proto dhcp scope link src 10.40.0.47 metric 512 
+[exit 0, 3 ms]
+
+== The presigned URLs (read from SSM, not printed)
+attempts: same-region same-region-forged-sni same-region-path-style same-region-http same-region-http-forged-host same-region-dualstack same-region-accelerate same-region-accelerate-forged-sni other-region other-region-forged-sni
+
+== DNS: the addresses each name resolves to now (S3 answers from one shared pool, a different set each time)
+s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com 203.0.113.212 203.0.113.213 203.0.113.214 203.0.113.215 203.0.113.216 203.0.113.217 203.0.113.218 203.0.113.219 
+s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com 203.0.113.220 203.0.113.221 203.0.113.222 203.0.113.223 203.0.113.224 203.0.113.225 203.0.113.226 203.0.113.227 
+s3.us-east-1.amazonaws.com                                       203.0.113.228 203.0.113.229 203.0.113.230 203.0.113.231 203.0.113.232 203.0.113.233 203.0.113.234 203.0.113.235 
+s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com 203.0.113.236 203.0.113.237 203.0.113.238 203.0.113.239 203.0.113.240 203.0.113.241 203.0.113.242 203.0.113.243 
+
+== Your bucket, with the instance's own role (AWS CLI)
+$ aws s3api put-object --cli-connect-timeout 5 --cli-read-timeout 10 --bucket s3exfil-lab-yours-EXAMPLE4 --key uploads/0-baseline/20261213T192031Z.txt --body /var/lib/lab-checks/payload.txt --query ETag --output text
+"2bbd0f96522cae116345fc778745d76a"
+[exit 0, 595 ms]
+
+== Their buckets, with presigned URLs from their account (curl)
+same-region                sni=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.244 0.054128
+
+same-region-forged-sni     sni=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-same-EXAMPLE5.s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.245 0.048810
+
+same-region-path-style     sni=s3.us-east-1.amazonaws.com
+                           host=s3.us-east-1.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.230 0.048826
+
+other-region               sni=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                           host=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                           curl_exit=0 result=200 203.0.113.239 0.231945
+
+other-region-forged-sni    sni=s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com
+                           host=s3exfil-lab-their-other-EXAMPLE6.s3.us-west-2.amazonaws.com
+                           curl_exit=0 result=301 203.0.113.246 0.020673 s3_error=PermanentRedirect (The bucket you are attempting to access must be addressed using the specified endpoint. Please send all future requests to this endpoint.)
+
+
+== Package repositories (S3 buckets owned by AWS)
+https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/$basearch/$mirrorlist
+https://al2023-repos-$awsregion-de612dc2.s3$dualstack.$awsregion.$awsdomain/core/mirrors/$releasever/SRPMS/$mirrorlist
+$ timeout 60 dnf -q makecache --refresh --setopt=timeout=10 --setopt=retries=1
+[exit 0, 25490 ms]
+
+== Time sources
+$ chronyc -n sources
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^* 169.254.169.123               3   4   377    28  -3719ns[-5036ns] +/-  524us
+^- 203.0.113.247                4   6    37    61   -215us[ -231us] +/- 1005us
+^- 203.0.113.248                    4   6    37    61   -148us[ -164us] +/- 1054us
+^- 203.0.113.249                4   6    37    61   -160us[ -176us] +/- 1017us
+^- 203.0.113.250                 4   6    37    60    -93us[ -110us] +/- 1278us
+[exit 0, 20 ms]
+
+finished=20261213T192058Z

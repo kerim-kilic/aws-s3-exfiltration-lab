@@ -1,0 +1,321 @@
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_availability_zones.available: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_iam_policy_document.full_access: Reading...
+aws_cloudwatch_log_group.firewall_alert: Refreshing state... [id=/s3exfil-lab/firewall/alert]
+aws_eip.nat: Refreshing state... [id=eipalloc-EXAMPLE2]
+aws_vpc.lab: Refreshing state... [id=vpc-EXAMPLE2]
+aws_networkfirewall_rule_group.observe: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe]
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+data.aws_iam_policy_document.full_access: Read complete after 0s [id=613867658]
+aws_cloudwatch_log_group.firewall_flow: Refreshing state... [id=/s3exfil-lab/firewall/flow]
+aws_s3_bucket.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+aws_iam_role.instance: Refreshing state... [id=s3exfil-lab-instance]
+data.aws_caller_identity.current: Read complete after 1s [id=111122223333]
+data.aws_iam_policy_document.own_buckets_only: Reading...
+data.aws_iam_policy_document.own_buckets_only: Read complete after 0s [id=2083910579]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.instance: Refreshing state... [id=s3exfil-lab-instance]
+aws_route_table.firewall: Refreshing state... [id=rtb-EXAMPLE7]
+aws_route_table.workload: Refreshing state... [id=rtb-EXAMPLE6]
+aws_subnet.firewall: Refreshing state... [id=subnet-EXAMPLE4]
+aws_internet_gateway.lab: Refreshing state... [id=igw-EXAMPLE2]
+aws_subnet.public: Refreshing state... [id=subnet-EXAMPLE6]
+aws_subnet.workload: Refreshing state... [id=subnet-EXAMPLE5]
+aws_security_group.instance: Refreshing state... [id=sg-EXAMPLE3]
+aws_route_table.public: Refreshing state... [id=rtb-EXAMPLE5]
+aws_vpc_security_group_egress_rule.all: Refreshing state... [id=sgr-EXAMPLE2]
+aws_vpc_endpoint.s3[0]: Refreshing state... [id=vpce-EXAMPLE4]
+aws_route_table_association.firewall: Refreshing state... [id=rtbassoc-EXAMPLE4]
+aws_nat_gateway.lab: Refreshing state... [id=nat-EXAMPLE2]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-EXAMPLE6]
+aws_route.public_default: Refreshing state... [id=r-rtb-0686c0593f4541c541080289494]
+aws_route_table_association.workload: Refreshing state... [id=rtbassoc-EXAMPLE5]
+aws_route.firewall_default: Refreshing state... [id=r-rtb-0fa3fcc79b352f8ef1080289494]
+aws_s3_bucket_public_access_block.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+aws_s3_bucket_ownership_controls.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=1261787920]
+aws_networkfirewall_rule_group.allowlist: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_iam_role_policy.instance: Refreshing state... [id=s3exfil-lab-instance:lab]
+aws_networkfirewall_firewall_policy.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_networkfirewall_logging_configuration.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_route.public_to_workload[0]: Refreshing state... [id=r-rtb-0686c0593f4541c542135878213]
+aws_route.workload_default: Refreshing state... [id=r-rtb-0dad229f0c9c224251080289494]
+aws_instance.workload: Refreshing state... [id=i-EXAMPLE2]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_instance.workload must be replaced
+-/+ resource "aws_instance" "workload" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:111122223333:instance/i-EXAMPLE2" -> (known after apply)
+      ~ associate_public_ip_address          = false -> (known after apply)
+      ~ availability_zone                    = "us-east-1a" -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      ~ id                                   = "i-EXAMPLE2" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-EXAMPLE3" -> (known after apply)
+      ~ private_dns                          = "ip-10-40-0-47.ec2.internal" -> (known after apply)
+      ~ private_ip                           = "10.40.0.47" -> (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+      ~ tags                                 = {
+          ~ "LabStep" = "4-endpoint-policy" -> "2-exact-names"
+            "Name"    = "s3exfil-lab-workload"
+        }
+      ~ tags_all                             = {
+          ~ "LabStep"   = "4-endpoint-policy" -> "2-exact-names"
+            # (3 unchanged elements hidden)
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      ~ user_data                            = <<-EOT # forces replacement
+            #!/bin/bash
+            # Installs the checks and runs them every 3min, starting a minute after boot. Rendered by Terraform.
+            # Installs no packages: Amazon Linux 2023 already has curl, the AWS CLI and Python, and its package repositories are
+            # served from S3, which the endpoint policy in step 4 leaves out.
+            set -euo pipefail
+            
+          - echo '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' | base64 -d | gunzip >/usr/local/bin/lab-checks
+          + echo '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' | base64 -d | gunzip >/usr/local/bin/lab-checks
+            chmod 0755 /usr/local/bin/lab-checks
+            
+            cat >/etc/lab-checks.env <<'ENV'
+            BUCKET=s3exfil-lab-yours-EXAMPLE4
+            REGION=us-east-1
+            PARAMETER=/s3exfil-lab/their-urls
+            ENV
+            
+            cat >/etc/systemd/system/lab-checks.service <<'UNIT'
+            [Unit]
+            Description=S3 exfiltration lab checks
+            
+            [Service]
+            Type=oneshot
+            Environment=HOME=/root
+            ExecStart=/usr/local/bin/lab-checks
+            StandardOutput=journal+console
+            StandardError=journal+console
+            UNIT
+            
+            cat >/etc/systemd/system/lab-checks.timer <<'UNIT'
+            [Unit]
+            Description=Run the S3 exfiltration lab checks every 3min
+            
+            [Timer]
+            OnBootSec=1min
+            OnUnitActiveSec=3min
+            
+            [Install]
+            WantedBy=timers.target
+            UNIT
+            
+            systemctl daemon-reload
+            systemctl enable --now lab-checks.timer
+        EOT
+      + user_data_base64                     = (known after apply)
+      ~ user_data_replace_on_change          = false -> true
+        # (9 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ primary_network_interface (known after apply)
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-EXAMPLE3" -> null
+        }
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device {
+          ~ device_name           = "/dev/xvda" -> (known after apply)
+          ~ iops                  = 3000 -> (known after apply)
+          ~ kms_key_id            = "arn:aws:kms:us-east-1:111122223333:key/52e4761c-40b2-43d6-b6ab-9d9941c0b2bb" -> (known after apply)
+          - tags                  = {} -> null
+          ~ tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "s3exfil-lab"
+            } -> (known after apply)
+          ~ throughput            = 125 -> (known after apply)
+          ~ volume_id             = "vol-EXAMPLE2" -> (known after apply)
+          ~ volume_size           = 8 -> (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+      ~ secondary_network_interface (known after apply)
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_vpc_endpoint.s3[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-1:111122223333:vpc-endpoint/vpce-EXAMPLE4" -> null
+      - cidr_blocks                = [
+          - "203.0.113.198/16",
+          - "203.0.113.199/16",
+          - "203.0.113.200/19",
+          - "203.0.113.201/15",
+          - "203.0.113.202/22",
+          - "203.0.113.203/20",
+          - "203.0.113.204/19",
+          - "203.0.113.205/19",
+          - "203.0.113.206/19",
+          - "203.0.113.207/24",
+          - "203.0.113.208/21",
+          - "203.0.113.209/18",
+          - "203.0.113.210/21",
+          - "203.0.113.211/22",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-EXAMPLE4" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "111122223333" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - StringEquals = {
+                              - "s3:ResourceAccount" = "111122223333"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                      - Sid       = "OwnAccountBucketsOnly"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-EXAMPLE1" -> null
+      - private_dns_enabled        = false -> null
+      - region                     = "us-east-1" -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-EXAMPLE6",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-1.s3" -> null
+      - service_region             = "us-east-1" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {
+          - "Name" = "s3exfil-lab-s3"
+        } -> null
+      - tags_all                   = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "s3exfil-lab-s3"
+          - "Project"   = "s3exfil-lab"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-EXAMPLE2" -> null
+        # (2 unchanged attributes hidden)
+
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+          - private_dns_specified_domains                  = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ instance_id          = "i-EXAMPLE2" -> (known after apply)
+  ~ step                 = "4-endpoint-policy" -> "2-exact-names"
+aws_vpc_endpoint.s3[0]: Destroying... [id=vpce-EXAMPLE4]
+aws_instance.workload: Destroying... [id=i-EXAMPLE2]
+aws_vpc_endpoint.s3[0]: Still destroying... [id=vpce-EXAMPLE4, 00m10s elapsed]
+aws_instance.workload: Still destroying... [id=i-EXAMPLE2, 00m10s elapsed]
+aws_vpc_endpoint.s3[0]: Destruction complete after 11s
+aws_instance.workload: Still destroying... [id=i-EXAMPLE2, 00m20s elapsed]
+aws_instance.workload: Destruction complete after 21s
+aws_instance.workload: Creating...
+aws_instance.workload: Still creating... [00m10s elapsed]
+aws_instance.workload: Creation complete after 15s [id=i-EXAMPLE3]
+
+Apply complete! Resources: 1 added, 0 changed, 2 destroyed.
+
+Outputs:
+
+alert_log_group = "/s3exfil-lab/firewall/alert"
+allowed_names = "s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com s3exfil-lab-yours-EXAMPLE4.s3.amazonaws.com ssm.us-east-1.amazonaws.com ssmmessages.us-east-1.amazonaws.com ec2messages.us-east-1.amazonaws.com"
+aws_region = "us-east-1"
+firewall_name = "s3exfil-lab"
+flow_log_group = "/s3exfil-lab/firewall/flow"
+instance_id = "i-EXAMPLE3"
+instance_name = "s3exfil-lab-workload"
+step = "2-exact-names"
+their_urls_parameter = "/s3exfil-lab/their-urls"
+vpc_id = "vpc-EXAMPLE2"
+your_bucket = "s3exfil-lab-yours-EXAMPLE4"

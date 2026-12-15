@@ -1,0 +1,181 @@
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_iam_policy_document.full_access: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+aws_cloudwatch_log_group.firewall_alert: Refreshing state... [id=/s3exfil-lab/firewall/alert]
+aws_cloudwatch_log_group.firewall_flow: Refreshing state... [id=/s3exfil-lab/firewall/flow]
+aws_eip.nat: Refreshing state... [id=eipalloc-EXAMPLE2]
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+aws_s3_bucket.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+data.aws_iam_policy_document.full_access: Read complete after 0s [id=613867658]
+aws_vpc.lab: Refreshing state... [id=vpc-EXAMPLE2]
+aws_networkfirewall_rule_group.observe: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-observe]
+aws_iam_role.instance: Refreshing state... [id=s3exfil-lab-instance]
+data.aws_caller_identity.current: Read complete after 0s [id=111122223333]
+data.aws_iam_policy_document.own_buckets_only: Reading...
+data.aws_iam_policy_document.own_buckets_only: Read complete after 0s [id=2083910579]
+data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=s3exfil-lab-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.instance: Refreshing state... [id=s3exfil-lab-instance]
+aws_route_table.firewall: Refreshing state... [id=rtb-EXAMPLE7]
+aws_security_group.instance: Refreshing state... [id=sg-EXAMPLE3]
+aws_internet_gateway.lab: Refreshing state... [id=igw-EXAMPLE2]
+aws_route_table.workload: Refreshing state... [id=rtb-EXAMPLE6]
+aws_subnet.firewall: Refreshing state... [id=subnet-EXAMPLE4]
+aws_subnet.public: Refreshing state... [id=subnet-EXAMPLE6]
+aws_subnet.workload: Refreshing state... [id=subnet-EXAMPLE5]
+aws_route_table.public: Refreshing state... [id=rtb-EXAMPLE5]
+aws_vpc_security_group_egress_rule.all: Refreshing state... [id=sgr-EXAMPLE2]
+aws_nat_gateway.lab: Refreshing state... [id=nat-EXAMPLE2]
+aws_route_table_association.firewall: Refreshing state... [id=rtbassoc-EXAMPLE4]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-EXAMPLE6]
+aws_route.public_default: Refreshing state... [id=r-rtb-0686c0593f4541c541080289494]
+aws_route_table_association.workload: Refreshing state... [id=rtbassoc-EXAMPLE5]
+aws_route.firewall_default: Refreshing state... [id=r-rtb-0fa3fcc79b352f8ef1080289494]
+aws_s3_bucket_ownership_controls.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+aws_s3_bucket_public_access_block.yours: Refreshing state... [id=s3exfil-lab-yours-EXAMPLE4]
+data.aws_iam_policy_document.instance: Reading...
+data.aws_iam_policy_document.instance: Read complete after 0s [id=1261787920]
+aws_networkfirewall_rule_group.allowlist: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_iam_role_policy.instance: Refreshing state... [id=s3exfil-lab-instance:lab]
+aws_networkfirewall_firewall_policy.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_networkfirewall_logging_configuration.lab: Refreshing state... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall/s3exfil-lab]
+aws_route.workload_default: Refreshing state... [id=r-rtb-0dad229f0c9c224251080289494]
+aws_route.public_to_workload[0]: Refreshing state... [id=r-rtb-0686c0593f4541c542135878213]
+aws_instance.workload: Refreshing state... [id=i-EXAMPLE3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_instance.workload will be updated in-place
+  ~ resource "aws_instance" "workload" {
+        id                                   = "i-EXAMPLE3"
+      ~ tags                                 = {
+          ~ "LabStep" = "2-exact-names" -> "2b-resolved-ip"
+            "Name"    = "s3exfil-lab-workload"
+        }
+      ~ tags_all                             = {
+          ~ "LabStep"   = "2-exact-names" -> "2b-resolved-ip"
+            # (3 unchanged elements hidden)
+        }
+        # (40 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # aws_networkfirewall_firewall_policy.lab will be updated in-place
+  ~ resource "aws_networkfirewall_firewall_policy" "lab" {
+        id           = "arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab"
+        name         = "s3exfil-lab"
+        tags         = {}
+        # (5 unchanged attributes hidden)
+
+      ~ firewall_policy {
+            # (5 unchanged attributes hidden)
+
+          + route53_resolved_ip_validation {
+              + action                      = "DROP"
+              + dns_expiry_exception_policy = "CONTINUE"
+              + dns_firewall_rule_group_id  = (known after apply)
+            }
+
+            # (3 unchanged blocks hidden)
+        }
+    }
+
+  # aws_networkfirewall_rule_group.allowlist will be updated in-place
+  ~ resource "aws_networkfirewall_rule_group" "allowlist" {
+        id           = "arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist"
+        name         = "s3exfil-lab-allowlist"
+        tags         = {}
+        # (7 unchanged attributes hidden)
+
+      ~ rule_group {
+          ~ rules_source {
+                # (1 unchanged attribute hidden)
+
+              ~ rules_source_list {
+                  ~ target_types         = [
+                      + "AWS_ROUTE_53_RESOLVED_DOMAIN",
+                        # (2 unchanged elements hidden)
+                    ]
+                    # (2 unchanged attributes hidden)
+                }
+            }
+
+            # (1 unchanged block hidden)
+        }
+    }
+
+  # aws_route53_resolver_firewall_rule_group.lab[0] will be created
+  + resource "aws_route53_resolver_firewall_rule_group" "lab" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + name         = "s3exfil-lab"
+      + owner_id     = (known after apply)
+      + region       = "us-east-1"
+      + share_status = (known after apply)
+      + tags_all     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "s3exfil-lab"
+        }
+    }
+
+  # aws_route53_resolver_firewall_rule_group_association.lab[0] will be created
+  + resource "aws_route53_resolver_firewall_rule_group_association" "lab" {
+      + arn                    = (known after apply)
+      + firewall_rule_group_id = (known after apply)
+      + id                     = (known after apply)
+      + mutation_protection    = "DISABLED"
+      + name                   = "s3exfil-lab"
+      + priority               = 101
+      + region                 = "us-east-1"
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "s3exfil-lab"
+        }
+      + vpc_id                 = "vpc-EXAMPLE2"
+    }
+
+Plan: 2 to add, 3 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ step                 = "2-exact-names" -> "2b-resolved-ip"
+aws_route53_resolver_firewall_rule_group.lab[0]: Creating...
+aws_networkfirewall_rule_group.allowlist: Modifying... [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_route53_resolver_firewall_rule_group.lab[0]: Creation complete after 1s [id=rslvr-frg-b1ea3c7effc944d9]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Creating...
+aws_networkfirewall_rule_group.allowlist: Modifications complete after 1s [id=arn:aws:network-firewall:us-east-1:111122223333:stateful-rulegroup/s3exfil-lab-allowlist]
+aws_networkfirewall_firewall_policy.lab: Modifying... [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_networkfirewall_firewall_policy.lab: Modifications complete after 1s [id=arn:aws:network-firewall:us-east-1:111122223333:firewall-policy/s3exfil-lab]
+aws_instance.workload: Modifying... [id=i-EXAMPLE3]
+aws_instance.workload: Modifications complete after 4s [id=i-EXAMPLE3]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still creating... [00m10s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still creating... [00m20s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still creating... [00m30s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still creating... [00m40s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Still creating... [00m50s elapsed]
+aws_route53_resolver_firewall_rule_group_association.lab[0]: Creation complete after 55s [id=rslvr-frgassoc-8de23f13126144c5]
+
+Apply complete! Resources: 2 added, 3 changed, 0 destroyed.
+
+Outputs:
+
+alert_log_group = "/s3exfil-lab/firewall/alert"
+allowed_names = "s3exfil-lab-yours-EXAMPLE4.s3.us-east-1.amazonaws.com s3exfil-lab-yours-EXAMPLE4.s3.amazonaws.com ssm.us-east-1.amazonaws.com ssmmessages.us-east-1.amazonaws.com ec2messages.us-east-1.amazonaws.com"
+aws_region = "us-east-1"
+firewall_name = "s3exfil-lab"
+flow_log_group = "/s3exfil-lab/firewall/flow"
+instance_id = "i-EXAMPLE3"
+instance_name = "s3exfil-lab-workload"
+step = "2b-resolved-ip"
+their_urls_parameter = "/s3exfil-lab/their-urls"
+vpc_id = "vpc-EXAMPLE2"
+your_bucket = "s3exfil-lab-yours-EXAMPLE4"

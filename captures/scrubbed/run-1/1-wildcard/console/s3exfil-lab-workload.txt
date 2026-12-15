@@ -1,0 +1,158 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[0m[35m[40m[2J[01;01H[=3h[2J[01;01H[0m[37m[40m  Booting `Amazon Linux (6.18.65-133.195.amzn2023.x86_64) 2023'
+
+
+[    2.734039] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    2.742707] systemd[1]: Finished systemd-fsck-root.service - File System Check on Root Device.
+[    2.742708] device-mapper: uevent: version 1.0.3
+[    2.744526] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.744963] systemd[1]: Started systemd-journald.service - Journal Service.
+[    2.802345] systemd-journald[1125]: Received client request to flush runtime journal.
+[    3.076430] RPC: Registered named UNIX socket transport module.
+[    3.077143] RPC: Registered udp transport module.
+[    3.077780] RPC: Registered tcp transport module.
+[    3.078427] RPC: Registered tcp-with-tls transport module.
+[    3.079164] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    3.220268] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    3.221762] ACPI: button: Power Button [PWRF]
+[    3.222314] input: Sleep Button as /devices/platform/LNXSLPBN:00/input/input1
+[    3.223772] ACPI: button: Sleep Button [SLPF]
+[    3.245594] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    3.246765] i8042: Warning: Keylock active
+[    3.255942] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    3.256501] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    3.312841] ena 0000:00:05.0: Elastic Network Adapter (ENA) v2.17.4g
+[    3.322767] ena 0000:00:05.0: ENA device version: 0.10
+[    3.323388] ena 0000:00:05.0: ENA controller version: 0.0.1 implementation version 1
+[    3.402748] ena 0000:00:05.0: LLQ is not supported Fallback to host mode policy.
+[    3.414282] nvme nvme0: using unchecked data buffer
+[    3.415895] ena 0000:00:05.0: Elastic Network Adapter (ENA) found at mem 80400000, mac addr 02:ff:e9:2a:71:9d
+[    3.439982] ena 0000:00:05.0 ens5: renamed from eth0
+[    3.631341] zram_generator::config[1702]: zram0: system has too much memory (913MB), limit is 800MB, ignoring.
+[    5.330700] cloud-init[1855]: Cloud-init v. 22.2.2 running 'init' at Sun, 13 Dec 2026 18:32:40 +0000. Up 5.30 seconds.
+[    5.406699] cloud-init[1855]: ci-info: +++++++++++++++++++++++++++++++++++++++Net device info+++++++++++++++++++++++++++++++++++++++
+[    5.409059] cloud-init[1855]: ci-info: +--------+------+----------------------------+-----------------+--------+-------------------+
+[    5.410984] cloud-init[1855]: ci-info: | Device |  Up  |          Address           |       Mask      | Scope  |     Hw-Address    |
+[    5.412861] cloud-init[1855]: ci-info: +--------+------+----------------------------+-----------------+--------+-------------------+
+[    5.414831] cloud-init[1855]: ci-info: |  ens5  | True |         10.40.0.28         | 203.0.113.1 | global | 02:ff:e9:2a:71:9d |
+[    5.416691] cloud-init[1855]: ci-info: |  ens5  | True | fe80::ff:e9ff:fe2a:719d/64 |        .        |  link  | 02:ff:e9:2a:71:9d |
+[    5.418525] cloud-init[1855]: ci-info: |   lo   | True |         127.0.0.1          |    203.0.113.2    |  host  |         .         |
+[    5.420433] cloud-init[1855]: ci-info: |   lo   | True |          ::1/128           |        .        |  host  |         .         |
+[    5.422373] cloud-init[1855]: ci-info: +--------+------+----------------------------+-----------------+--------+-------------------+
+[    5.424446] cloud-init[1855]: ci-info: +++++++++++++++++++++++++++++Route IPv4 info+++++++++++++++++++++++++++++
+[    5.426144] cloud-init[1855]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    5.428212] cloud-init[1855]: ci-info: | Route | Destination |  Gateway  |     Genmask     | Interface | Flags |
+[    5.429855] cloud-init[1855]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    5.431519] cloud-init[1855]: ci-info: |   0   |   0.0.0.0   | 10.40.0.1 |     0.0.0.0     |    ens5   |   UG  |
+[    5.433356] cloud-init[1855]: ci-info: |   1   |  10.40.0.0  |  0.0.0.0  | 203.0.113.1 |    ens5   |   U   |
+[    5.435085] cloud-init[1855]: ci-info: |   2   |  10.40.0.1  |  0.0.0.0  | 203.0.113.3 |    ens5   |   UH  |
+[    5.436952] cloud-init[1855]: ci-info: |   3   |  10.40.0.2  |  0.0.0.0  | 203.0.113.3 |    ens5   |   UH  |
+[    5.438783] cloud-init[1855]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    5.440620] cloud-init[1855]: ci-info: +++++++++++++++++++Route IPv6 info+++++++++++++++++++
+[    5.442088] cloud-init[1855]: ci-info: +-------+-------------+---------+-----------+-------+
+[    5.443414] cloud-init[1855]: ci-info: | Route | Destination | Gateway | Interface | Flags |
+[    5.444715] cloud-init[1855]: ci-info: +-------+-------------+---------+-----------+-------+
+[    5.446063] cloud-init[1855]: ci-info: |   0   |  fe80::/64  |    ::   |    ens5   |   U   |
+[    5.447461] cloud-init[1855]: ci-info: |   2   |    local    |    ::   |    ens5   |   U   |
+[    5.449238] cloud-init[1855]: ci-info: |   3   |  multicast  |    ::   |    ens5   |   U   |
+[    5.451047] cloud-init[1855]: ci-info: +-------+-------------+---------+-----------+-------+
+[    6.258788] cloud-init[1855]: Generating public/private ed25519 key pair.
+[    6.260305] cloud-init[1855]: Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+[    6.261962] cloud-init[1855]: Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+[    6.263610] cloud-init[1855]: The key fingerprint is:
+[    6.264557] cloud-init[1855]: SHA256:ozSyYQ0S23HSXk+QBO7jASSH0OzprqBB79ra94T8L3A root@ip-10-40-0-28.ec2.internal
+[    6.266311] cloud-init[1855]: The key's randomart image is:
+[    6.267340] cloud-init[1855]: +--[ED25519 256]--+
+[    6.268338] cloud-init[1855]: |.+o.=.oooo       |
+[    6.269227] cloud-init[1855]: |  +B =. o .      |
+[    6.270146] cloud-init[1855]: | .o.+... o       |
+[    6.271030] cloud-init[1855]: |  o. =.   .      |
+[    6.271945] cloud-init[1855]: | o  + B S        |
+[    6.272824] cloud-init[1855]: |. o..B.E .       |
+[    6.273698] cloud-init[1855]: |o. ..o=.         |
+[    6.274608] cloud-init[1855]: |o.=  .o.         |
+[    6.275508] cloud-init[1855]: |o+o+. .oo.       |
+[    6.276411] cloud-init[1855]: +----[SHA256]-----+
+[    6.277298] cloud-init[1855]: Generating public/private ecdsa key pair.
+[    6.278514] cloud-init[1855]: Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+[    6.280353] cloud-init[1855]: Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+[    6.281883] cloud-init[1855]: The key fingerprint is:
+[    6.282809] cloud-init[1855]: SHA256:chmlkvhE214qYyzZh0OyueBgbvn5BA9EkmYEj3A1T1Q root@ip-10-40-0-28.ec2.internal
+[    6.284628] cloud-init[1855]: The key's randomart image is:
+[    6.285664] cloud-init[1855]: +---[ECDSA 256]---+
+[    6.286564] cloud-init[1855]: |=oooo.+.E .      |
+[    6.287456] cloud-init[1855]: |.Bo  * + o       |
+[    6.288496] cloud-init[1855]: |+ ..o B + .      |
+[    6.289393] cloud-init[1855]: |  .  @ + =       |
+[    6.290307] cloud-init[1855]: |...o= @ S        |
+[    6.291191] cloud-init[1855]: |oo..++ B         |
+[    6.292149] cloud-init[1855]: | +. .o           |
+[    6.293049] cloud-init[1855]: |. . o            |
+[    6.293995] cloud-init[1855]: |   o..           |
+[    6.294870] cloud-init[1855]: +----[SHA256]-----+
+[    6.820092] cloud-init[1943]: Cloud-init v. 22.2.2 running 'modules:config' at Sun, 13 Dec 2026 18:32:41 +0000. Up 6.74 seconds.
+[    7.359076] cloud-init[1954]: Cloud-init v. 22.2.2 running 'modules:final' at Sun, 13 Dec 2026 18:32:42 +0000. Up 7.30 seconds.
+[    7.527594] zram_generator::config[1983]: zram0: system has too much memory (913MB), limit is 800MB, ignoring.
+[    7.668352] cloud-init[1954]: Created symlink /etc/systemd/system/timers.target.wants/lab-checks.timer → /etc/systemd/system/lab-checks.timer.
+[    7.741354] zram_generator::config[2011]: zram0: system has too much memory (913MB), limit is 800MB, ignoring.
+ci-info: no authorized SSH keys fingerprints found for user ec2-user.
+<14>Dec 13 18:32:43 cloud-init: #############################################################
+<14>Dec 13 18:32:43 cloud-init: -----BEGIN SSH HOST KEY FINGERPRINTS-----
+<14>Dec 13 18:32:43 cloud-init: 256 SHA256:chmlkvhE214qYyzZh0OyueBgbvn5BA9EkmYEj3A1T1Q root@ip-10-40-0-28.ec2.internal (ECDSA)
+<14>Dec 13 18:32:43 cloud-init: 256 SHA256:ozSyYQ0S23HSXk+QBO7jASSH0OzprqBB79ra94T8L3A root@ip-10-40-0-28.ec2.internal (ED25519)
+<14>Dec 13 18:32:43 cloud-init: -----END SSH HOST KEY FINGERPRINTS-----
+<14>Dec 13 18:32:43 cloud-init: #############################################################
+-----BEGIN SSH HOST KEY KEYS-----
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOZ3uC9h3oYyQPhjsf2k2l9vL3hI/91s1tKGVX8DxY1Iimb5z2gn0Ggt3nJfHQcpfIl55KRzM2rMVdun5NVON+M= root@ip-10-40-0-28.ec2.internal
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2YizAKSa1Yp0TVDL9pvs0d5ZT5gR275bJicH1lzGU3 root@ip-10-40-0-28.ec2.internal
+-----END SSH HOST KEY KEYS-----
+[    7.941257] cloud-init[1954]: Cloud-init v. 22.2.2 finished at Sun, 13 Dec 2026 18:32:43 +0000. Datasource DataSourceEc2.  Up 7.93 seconds
+2026/12/13 18:32:43Z: Amazon SSM Agent v3.3.5828.0 is running
+2026/12/13 18:32:43Z: OsProductName: Amazon Linux
+2026/12/13 18:32:43Z: OsVersion: 2023
+
+Amazon Linux 2023.12.20261211
+Kernel 6.18.65-133.195.amzn2023.x86_64 on an x86_64 (-)
+ip-10-40-0-28 login: [   76.245121] lab-checks[2113]: step=0-baseline instance=s3exfil-lab-workload started=20261213T183353Z
+[   76.246752] lab-checks[2113]: == Instance
+[   76.247532] lab-checks[2113]: $ cat /etc/amazon-linux-release
+[   76.248577] lab-checks[2113]: Amazon Linux release 2023.12.20261211 (Amazon Linux)
+[   76.249867] lab-checks[2113]: [exit 0, 2 ms]
+[   76.250640] lab-checks[2113]: $ ip -brief address
+[   76.251517] lab-checks[2113]: lo               UNKNOWN        127.0.0.1/8 ::1/128
+[   76.252787] lab-checks[2113]: ens5             UP             10.40.0.28/26 metric 512 fe80::ff:e9ff:fe2a:719d/64
+[   76.254496] lab-checks[2113]: [exit 0, 3 ms]
+[   76.255236] lab-checks[2113]: $ ip -4 route
+[   76.255998] lab-checks[2113]: default via 10.40.0.1 dev ens5 proto dhcp src 10.40.0.28 metric 512
+[   76.257483] lab-checks[2113]: 10.40.0.0/26 dev ens5 proto kernel scope link src 10.40.0.28 metric 512
+[   76.258927] lab-checks[2113]: 10.40.0.1 dev ens5 proto dhcp scope link src 10.40.0.28 metric 512
+[   76.260544] lab-checks[2113]: 10.40.0.2 dev ens5 proto dhcp scope link src 10.40.0.28 metric 512
+[   76.262032] lab-checks[2113]: [exit 0, 2 ms]
+[   76.262780] lab-checks[2113]: == The presigned URLs (read from SSM, not printed)
+[   77.228494] lab-checks[2113]: attempts: same-region same-region-forged-sni same-region-path-style other-region other-region-forged-sni
+[   77.232348] lab-checks[2113]: == DNS: every bucket in a Region sits behind the same addresses
+[   77.241695] lab-checks[2113]: s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com 203.0.113.10 203.0.113.11 203.0.113.12 203.0.113.13 203.0.113.14 203.0.113.15 203.0.113.16 203.0.113.17
+[   77.275233] lab-checks[2113]: s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com 203.0.113.18 203.0.113.19 203.0.113.20 203.0.113.21 203.0.113.22 203.0.113.23 203.0.113.24 203.0.113.25
+[   77.307372] lab-checks[2113]: s3.us-east-1.amazonaws.com                                       203.0.113.26 203.0.113.27 203.0.113.28 203.0.113.29 203.0.113.30 203.0.113.31 203.0.113.32 203.0.113.33
+[   77.342289] lab-checks[2113]: s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com 203.0.113.34 203.0.113.35 203.0.113.36 203.0.113.37 203.0.113.38 203.0.113.39 203.0.113.40 203.0.113.41
+[   77.342489] lab-checks[2113]: == Your bucket, with the instance's own role (AWS CLI)
+[   77.346286] lab-checks[2113]: $ aws s3api put-object --cli-connect-timeout 5 --cli-read-timeout 10 --bucket s3exfil-lab-yours-EXAMPLE1 --key uploads/0-baseline/20261213T183353Z.txt --body /var/lib/lab-checks/payload.txt --query ETag --output text
+[   77.864048] lab-checks[2113]: "cc128a85b8344cdc07532209e060de9c"
+[   77.942428] lab-checks[2113]: [exit 0, 592 ms]
+[   77.942644] lab-checks[2113]: == Their buckets, with presigned URLs from their account (curl)
+[   78.043527] lab-checks[2113]: same-region                sni=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+[   78.043702] lab-checks[2113]:                            host=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+[   78.043905] lab-checks[2113]:                            curl_exit=0 result=200 203.0.113.42 0.054372
+[   78.137293] lab-checks[2113]: same-region-forged-sni     sni=s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com
+[   78.139725] lab-checks[2113]:                            host=s3exfil-lab-their-same-EXAMPLE2.s3.us-east-1.amazonaws.com
+[   78.142440] lab-checks[2113]:                            curl_exit=0 result=200 203.0.113.43 0.050018
+[   78.256220] lab-checks[2113]: same-region-path-style     sni=s3.us-east-1.amazonaws.com
+[   78.256384] lab-checks[2113]:                            host=s3.us-east-1.amazonaws.com
+[   78.256586] lab-checks[2113]:                            curl_exit=0 result=200 203.0.113.30 0.074418
+[   78.508850] lab-checks[2113]: other-region               sni=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+[   78.509011] lab-checks[2113]:                            host=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+[   78.509261] lab-checks[2113]:                            curl_exit=0 result=200 203.0.113.38 0.205722
+[   78.574030] lab-checks[2113]: other-region-forged-sni    sni=s3exfil-lab-yours-EXAMPLE1.s3.us-east-1.amazonaws.com
+[   78.574215] lab-checks[2113]:                            host=s3exfil-lab-their-other-EXAMPLE3.s3.us-west-2.amazonaws.com
+[   78.574446] lab-checks[2113]:                            curl_exit=0 result=301 203.0.113.44 0.018326 s3_error=PermanentRedirect (The bucket you are attempting to access must be addressed using the specified endpoint. Please send all future requests to this endpoint.)
+[   78.582629] lab-checks[2113]: finished=20261213T183355Z
+
