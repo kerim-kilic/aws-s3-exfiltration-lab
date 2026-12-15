@@ -1,0 +1,43 @@
+name: Checks
+
+# Lint, validate and scan both Terraform roots, the scripts and this workflow, and scan the history for secrets, using
+# the shared workflows in kerim-kilic/ci-workflows; then test the scrubber and the URL signer. No cloud credentials:
+# nothing is planned or applied.
+# No path filters, so every check reports on every pull request and can be required on main.
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
+    with:
+      validate-directories: '["lab", "their-side"]'
+      tflint-recursive: true
+
+  repo:
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
+    with:
+      shellcheck-paths: scripts/*.sh instance/*.sh
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Python 3 is preinstalled on the runner, and both scripts only use the standard library.
+      - name: Test the scrubber and the URL signer
+        run: python3 -m unittest discover -s scripts -v
