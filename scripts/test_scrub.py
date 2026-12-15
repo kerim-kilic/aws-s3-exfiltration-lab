@@ -1,5 +1,6 @@
 """Tests for scrub.py, with made-up values in the shapes the lab produces. Run: python3 -m unittest discover scripts"""
 
+import json
 import unittest
 
 import scrub
@@ -34,6 +35,12 @@ class ScrubTest(unittest.TestCase):
         self.assertNotIn("IQoJ", out)
         self.assertIn("X-Amz-Algorithm=AWS4-HMAC-SHA256", out)
         self.assertEqual(scrub.leftovers(out), 0)
+
+    def test_presigned_query_inside_json_encoded_line_stays_valid_json(self):
+        fake_signature = "aeeed9" + "0" * 58
+        line = json.dumps(json.dumps({"url": f"/key?X-Amz-Signature={fake_signature}", "agent": "curl"}))
+        out = scrub.scrub(line)
+        self.assertEqual(json.loads(json.loads(out))["url"], "/key?X-Amz-Signature=REDACTED")
 
     def test_firewall_update_token_is_redacted(self):
         token = "1a2b3c4d" + "-0000-4000-8000-" + "00000000abcd"

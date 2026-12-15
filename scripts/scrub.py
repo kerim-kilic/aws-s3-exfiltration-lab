@@ -30,7 +30,8 @@ DOC_V4 = ["203.0.113", "198.51.100", "192.0.2"]
 BENCH_V4 = int(ipaddress.IPv4Address("198.18.0.0"))
 
 BUCKET = re.compile(r"\bs3exfil-lab-(yours|their-same|their-other)-[0-9a-z]{6,}")
-PRESIGN = re.compile(r"\b(X-Amz-(?:Signature|Credential|Security-Token))=[^\s&\"'<>]+")
+# Stops at a backslash too: inside a JSON-encoded log line the value ends with \", and the backslash must stay.
+PRESIGN = re.compile(r"\b(X-Amz-(?:Signature|Credential|Security-Token))=[^\s&\"'<>\\]+")
 ACCESS_KEY = re.compile(r"\b(AKIA|ASIA|AROA|AIDA|AGPA|ANPA)[A-Z0-9]{12,}(:[^\s\"',]+)?")
 ACCOUNT = re.compile(r"\b\d{12}\b")
 
