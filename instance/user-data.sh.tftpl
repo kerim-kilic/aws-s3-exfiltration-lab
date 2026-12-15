@@ -1,0 +1,41 @@
+#!/bin/bash
+# Installs the checks and runs them every ${interval}, starting a minute after boot. Rendered by Terraform.
+# Installs no packages: Amazon Linux 2023 already has curl, the AWS CLI and Python, and its package repositories are
+# served from S3, which the endpoint policy in step 4 leaves out.
+set -euo pipefail
+
+echo '${checks_gz}' | base64 -d | gunzip >/usr/local/bin/lab-checks
+chmod 0755 /usr/local/bin/lab-checks
+
+cat >/etc/lab-checks.env <<'ENV'
+BUCKET=${bucket}
+REGION=${region}
+PARAMETER=${parameter}
+ENV
+
+cat >/etc/systemd/system/lab-checks.service <<'UNIT'
+[Unit]
+Description=S3 exfiltration lab checks
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+ExecStart=/usr/local/bin/lab-checks
+StandardOutput=journal+console
+StandardError=journal+console
+UNIT
+
+cat >/etc/systemd/system/lab-checks.timer <<'UNIT'
+[Unit]
+Description=Run the S3 exfiltration lab checks every ${interval}
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=${interval}
+
+[Install]
+WantedBy=timers.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now lab-checks.timer
