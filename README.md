@@ -49,7 +49,6 @@ your bucket and read one SSM parameter; and from step 3 an S3 gateway endpoint o
 | `0-baseline` | Workload goes straight to the NAT gateway | (not in the path) |
 | `1-wildcard` | Through the firewall | `.amazonaws.com` |
 | `2-exact-names` | Through the firewall | Your bucket's names and the Systems Manager endpoints |
-| `3-gateway-endpoint` | As step 2, plus an S3 gateway endpoint with the default policy | As step 2 |
 | `2b-resolved-ip` | As step 2 | As step 2, plus resolved IP validation: the connection must go to an address the VPC's resolver returned for the allowed name |
 | `3-gateway-endpoint` | As step 2, plus an S3 gateway endpoint with the default policy | As step 2 |
 | `4-endpoint-policy` | As step 3, with an endpoint policy on `s3:ResourceAccount` | As step 2 |
